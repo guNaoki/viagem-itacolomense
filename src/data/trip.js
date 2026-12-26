@@ -50,7 +50,7 @@ export const TRIP = {
     // na votação, embaixo do "vai?"
     confirm: '"Tô dentro" conta pros 12: quer dizer que tu vai e entra com os R$ 300. Teu nome e tua resposta aparecem pra galera.',
   },
-  people: { min: 9, base: 12, max: 15, scenarios: [9, 12, 15] },
+  people: { min: 9, base: 12, scenarios: [9, 12, 15] },
   // Votação: endereço do web app do Google Apps Script (ver scripts/votacao.gs).
   // Vazio = modo prévia (votos de exemplo, guardados só no aparelho).
   voteUrl: 'https://script.google.com/macros/s/AKfycbwOtQ4RyF0jugQMA412m098wZVTgQQEGFZBfqDVvG47lS8h7v9Smm-0j7prZxewQiIs/exec',
@@ -117,7 +117,7 @@ export const VIBES = {
       { t: 'vôlei', art: 'volei' },
       { t: 'baralho', art: 'baralho' },
     ],
-    stay: 'Cabe até 15 com folga: 3 quartos, 8 camas + colchões extras e 3 banheiros.',
+    stay: '3 quartos, 8 camas + colchões extras e 3 banheiros.',
     // o detalhe que só ela tem (desenho do fogão aceso + foto)
     unique: {
       art: 'fogao',

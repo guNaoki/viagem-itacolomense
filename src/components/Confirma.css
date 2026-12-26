@@ -19,7 +19,7 @@
 .qv__of b { color: var(--ink); }
 .is-done .qv__count strong { color: var(--accent-ink); }
 
-/* 15 lugares: preenchido = confirmado; tracejado até a meta; mais claro de 13 a 15 */
+/* 12 lugares (cresce se vier mais gente): preenchido = confirmado; tracejado = falta */
 .qv__slots { list-style: none; margin: 22px 0 0; padding: 0 0 26px; display: flex; flex-wrap: wrap; gap: 8px 7px; max-width: 640px; }
 .qv__slot {
   position: relative;
@@ -29,7 +29,6 @@
   border: 2px dashed var(--ink-2);
   transition: background-color 0.5s, border-color 0.5s, transform 0.5s var(--ease);
 }
-.qv__slot.is-extra { opacity: 0.35; }
 .qv__slot.is-in { background: var(--ink); border: 2px solid var(--ink); transform: rotate(-8deg); opacity: 1; }
 .qv__slot.is-goal { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent); }
 .qv__slot.is-in.is-goal { background: var(--accent); border-color: var(--accent); }

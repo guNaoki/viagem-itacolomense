@@ -6,9 +6,9 @@ import './Confirma.css'
 /*
   Confirmação de presença, logo na primeira dobra:
    1) Cédula: nome e se vai
-   2) Quem vai: contador até 12 (meta), com o mínimo (9) e o teto (15) marcados
+   2) Quem vai: contador até 12 (meta), com o mínimo (9) marcado; sem teto, passou de 12 a fileira cresce
 */
-const { min: MIN, base: GOAL, max: MAX } = TRIP.people
+const { min: MIN, base: GOAL } = TRIP.people
 
 // "talvez" entra na conta total, mas aparece hachurado (ainda não é certeza)
 function QuemVai({ people }) {
@@ -19,8 +19,8 @@ function QuemVai({ people }) {
   let msg
   if (n < MIN) msg = <>faltam <b>{MIN - n}</b> pro mínimo ({MIN}) e <b>{GOAL - n}</b> pra fechar em {GOAL}</>
   else if (n < GOAL) msg = <>já dá pra ir! faltam <b>{GOAL - n}</b> pra fechar em {GOAL}</>
-  else if (n <= MAX) msg = <>fechou {GOAL}! {n < MAX ? <>ainda cabe{MAX - n > 1 ? 'm' : ''} <b>{MAX - n}</b></> : 'lotou'}</>
-  else msg = <>passou de {MAX}: a gente vai ter que conversar</>
+  else if (sure < GOAL) msg = <>falta{GOAL - sure > 1 ? 'm' : ''} <b>{GOAL - sure}</b> confirmar pra fechar em {GOAL}</>
+  else msg = <>bateu a meta de <b>{GOAL}</b>! e quem quiser ainda pode vir</>
 
   return (
     <div className={`qv ${n >= GOAL ? 'is-done' : ''}`}>
@@ -36,10 +36,10 @@ function QuemVai({ people }) {
         </p>
       )}
       <ol className="qv__slots" aria-label={`${sure} confirmados e ${maybe.length} talvez, de ${GOAL}`}>
-        {Array.from({ length: Math.max(MAX, n) }, (_, i) => (
+        {Array.from({ length: Math.max(GOAL, n) }, (_, i) => (
           <li
             key={i}
-            className={`qv__slot ${i < sure ? 'is-in' : i < n ? 'is-maybe' : ''} ${i >= GOAL ? 'is-extra' : ''} ${i === MIN - 1 ? 'is-min' : ''} ${i === GOAL - 1 ? 'is-goal' : ''}`}
+            className={`qv__slot ${i < sure ? 'is-in' : i < n ? 'is-maybe' : ''} ${i === MIN - 1 ? 'is-min' : ''} ${i === GOAL - 1 ? 'is-goal' : ''}`}
             title={i < sure ? ins[i]?.name : maybe[i - sure]?.name}
           >
             {i === MIN - 1 && <span className="qv__mark hand">mínimo</span>}

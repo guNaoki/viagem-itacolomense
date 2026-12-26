@@ -1,6 +1,6 @@
 # CLAUDE.md — Janeiro 2027 (viagem-itacolomense)
 
-Site de uma página pra um grupo de 9–15 amigos. A votação acabou (chácara venceu): agora o foco é **confirmar presença** e tirar dúvidas. Público: celular, via WhatsApp.
+Site de uma página pra um grupo de amigos (mínimo 9, meta 12, sem limite). A votação acabou (chácara venceu): agora o foco é **confirmar presença** e tirar dúvidas. Público: celular, via WhatsApp.
 Produção: https://viagem-itacolomense.vercel.app (Vercel publica sozinha a cada push na `main`).
 Instruções de uso pra humanos estão no README.md; este arquivo é o contexto técnico pra continuar o trabalho.
 
@@ -69,7 +69,7 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   (futsabão da chácara só com 12+; com 9 aparece o aviso `cutNote`).
 
 - **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): nome + tô dentro/talvez/não dá, e o contador "quem vai" (meta 12,
-  mínimo 9, teto 15; "talvez" soma e aparece hachurado). Dados numa planilha do Google via Apps Script (`scripts/votacao.gs`):
+  mínimo 9, **sem teto** — pedido do dono; "talvez" soma e aparece hachurado). Dados numa planilha do Google via Apps Script (`scripts/votacao.gs`):
   POST em `text/plain`, leitura a cada 12 s com a aba visível. Sem `TRIP.voteUrl` = modo prévia. O nome normalizado é a chave.
 - **Tudo num olhar** (`Glance.jsx`, dentro da chácara): contagem, os 4 dias, números e mala em desenhos (`TRIP.glance`).
 - **Fotos sem legenda** (decisão do dono): polaroids só com a foto; a descrição vai no `alt`.
