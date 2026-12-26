@@ -161,3 +161,15 @@
   .chap--r .chap__one, .chap--r .chap__empty { justify-self: start; margin-left: 0; }
   .chap--l .chap__one, .chap--l .chap__empty { justify-self: end; margin-left: auto; }
 }
+
+/* celular: paradas mais juntas e foto sozinha menos comprida */
+@media (max-width: 759px) {
+  .jr__intro { padding-bottom: 0; }
+  .jr__lede { display: none; }
+  .jr__single { margin-top: 8px; font-size: 22px; }
+  .chap { gap: 16px; padding: 36px 0 28px; }
+  .chap--solo { padding-bottom: 36px; }
+  .chap__title { font-size: 34px; }
+  .chap__img { aspect-ratio: 4 / 3; }
+  .chap__one, .chap__empty { width: 100%; }
+}

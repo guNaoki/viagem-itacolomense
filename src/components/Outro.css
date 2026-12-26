@@ -21,3 +21,8 @@
 .outro .wrap { isolation: isolate; }
 .mbapeso--outro { top: -78px; right: -4px; width: 112px; }
 @media (min-width: 900px) { .mbapeso--outro { top: -70px; right: 0; width: 210px; } }
+
+@media (max-width: 759px) {
+  .outro { padding-bottom: 100px; }
+  .outro__foot { margin-top: 40px; }
+}

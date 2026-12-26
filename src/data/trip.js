@@ -17,15 +17,28 @@ export const TRIP = {
   // primeira tela: chamada em cima do formulário de presença
   call: 'A reserva tá feita. Falta só tu dizer se vai.',
   facts: ['29/01 a 01/02', 'chácara em Londrina', 'R$ 300 por pessoa'],
-  // "antes de ir": as perguntas que todo mundo faz
-  info: [
-    { q: 'Quando?', a: 'De sexta 29/01 a segunda 01/02. Sexta e sábado de manhã em Itacolomi.' },
-    { q: 'Que horas a gente vai?', a: 'Sábado às 13h30 pra chácara: uns 75 km, ~1h15 de estrada.' },
-    { q: 'E a volta?', a: 'Domingo à noite pra quem trabalha segunda, ou segunda às 10h.' },
-    { q: 'Quanto é?', a: 'R$ 300 por pessoa, com lugar, transporte, comida e bebida. Como e quando pagar a gente combina no grupo.' },
-    { q: 'Onde dorme?', a: '3 quartos, 8 camas + colchões extras e 3 banheiros.' },
-    { q: 'O que levar?', a: 'Roupa de banho, toalha, itens de higiene e roupa pra jogar bola.' },
-  ],
+  // "tudo num olhar" (dentro da chácara): os dias, os números e a mala
+  glance: {
+    days: [
+      { d: 'sex', n: '29', icon: 'home', t: 'Itacolomi', s: 'com as famílias' },
+      { d: 'sáb', n: '30', icon: 'car', t: '13h30 partiu', s: 'manhã em Itacolomi' },
+      { d: 'dom', n: '31', icon: 'sun', t: 'dia livre', s: 'só nosso, na chácara' },
+      { d: 'seg', n: '01', icon: 'moon', t: 'volta até 10h', s: 'ou domingo à noite' },
+    ],
+    facts: [
+      { big: 'R$ 300', t: 'por pessoa, com tudo' },
+      { big: '75 km', t: '~1h15 de estrada' },
+      { big: '8 camas', t: '3 quartos + colchões' },
+      { big: '3', t: 'banheiros' },
+    ],
+    bag: [
+      { art: 'cascata', t: 'roupa de banho' },
+      { art: 'toalha', t: 'toalha' },
+      { art: 'escova', t: 'higiene' },
+      { art: 'futebol', t: 'roupa de jogo' },
+    ],
+    note: 'Como e quando pagar a gente combina no grupo.',
+  },
   // frases que deixam explícito o que pode gerar dúvida
   notes: {
     // embaixo do "R$ 300 por pessoa"

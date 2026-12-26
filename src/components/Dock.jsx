@@ -1,23 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { scrollToEl, onScrollY } from '../lib/scroll'
 import { ScrollTrigger, useGSAP } from '../lib/gsap'
+import Icon from './Icons'
 import './Dock.css'
 
 const SECTIONS = [
-  { id: 'topo', label: 'Início' },
-  { id: 'votacao', label: 'Confirmar' },
-  { id: 'info', label: 'Antes de ir' },
-  { id: 'chacara', label: 'A chácara' },
-  { id: 'jornada', label: 'O fim de semana' },
-  { id: 'rota', label: 'A estrada' },
-  { id: 'caixa', label: 'O caixa' },
+  { id: 'votacao', label: 'Confirmar', icon: 'check' },
+  { id: 'chacara', label: 'Chácara', icon: 'home' },
+  { id: 'jornada', label: 'Roteiro', icon: 'sun' },
+  { id: 'rota', label: 'Estrada', icon: 'car' },
+  { id: 'caixa', label: 'Caixa', icon: 'coin' },
 ]
 
-// Navbar inferior: botão de confirmar + menu de seções.
+// Barra de baixo: um botão por seção, tudo à mão, sem menu.
 export default function Dock() {
   const [shown, setShown] = useState(false)
-  const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('topo')
+  const [active, setActive] = useState('')
 
   useGSAP(() => {
     SECTIONS.forEach(({ id }) =>
@@ -25,53 +23,22 @@ export default function Dock() {
         trigger: '#' + id,
         start: 'top 55%',
         end: 'bottom 55%',
-        onToggle: (s) => s.isActive && setActive(id),
+        onToggle: (s) => setActive((a) => (s.isActive ? id : a === id ? '' : a)),
       }),
     )
   }, [])
 
-  useEffect(() => {
-    const h = innerHeight * 0.55
-    return onScrollY((y) => setShown(y > h))
-  }, [])
-
-  useEffect(() => {
-    if (!open) return
-    const close = (e) => !e.target.closest('.dock') && setOpen(false)
-    addEventListener('pointerdown', close)
-    return () => removeEventListener('pointerdown', close)
-  }, [open])
+  // aparece assim que começa a rolar (na primeira tela ficaria em cima do botão de confirmar)
+  useEffect(() => onScrollY((y) => setShown(y > 60)), [])
 
   return (
-    <nav className={`dock ${shown ? 'is-shown' : ''}`} aria-label="Confirmar e seções">
-      {open && (
-        <ul className="dock__sheet">
-          {SECTIONS.map((s) => (
-            <li key={s.id}>
-              <button
-                type="button"
-                className={active === s.id ? 'is-active' : ''}
-                onClick={() => {
-                  setOpen(false)
-                  scrollToEl('#' + s.id, { offset: s.id === 'topo' ? 0 : -40 })
-                }}
-              >
-                {s.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="dock__bar">
-        <button type="button" className="dock__go" onClick={() => scrollToEl('#votacao', { offset: -60 })}>
-          Confirmar presença
+    <nav className={`dock ${shown ? 'is-shown' : ''}`} aria-label="Seções">
+      {SECTIONS.map((s) => (
+        <button key={s.id} type="button" className="dock__item" aria-current={active === s.id || undefined} onClick={() => scrollToEl('#' + s.id, { offset: -40 })}>
+          <Icon name={s.icon} size={22} />
+          {s.label}
         </button>
-        <button type="button" className="dock__menu" aria-expanded={open} aria-label="Seções" onClick={() => setOpen((o) => !o)}>
-          <span />
-          <span />
-          <span />
-        </button>
-      </div>
+      ))}
     </nav>
   )
 }

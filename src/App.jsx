@@ -7,7 +7,6 @@ import TopBar from './components/TopBar'
 import Dock from './components/Dock'
 import Hero from './components/Hero'
 import Confirma from './components/Confirma'
-import Info from './components/Info'
 import Chacara from './components/Chacara'
 import Journey from './components/Journey'
 import RouteSection from './components/RouteSection'
@@ -34,7 +33,6 @@ function Page() {
       <main>
         <Hero />
         <Confirma />
-        <Info />
         <Chacara />
         <Journey />
         <RouteSection />

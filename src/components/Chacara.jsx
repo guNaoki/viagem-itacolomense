@@ -6,6 +6,7 @@ import Mural from './Mural'
 import Sketch from './Sketch'
 import { Unique, AntesDepois } from './Romance'
 import Icon from './Icons'
+import Glance from './Glance'
 import './Chacara.css'
 
 function Detail({ v }) {
@@ -41,6 +42,8 @@ function Detail({ v }) {
       <Mural photos={v.photos} layout="feature" />
       <p className="vd__hint hand vd__reveal" aria-hidden="true">toca na foto pra ver grande</p>
 
+      <Glance />
+
       <div className="rola">
         <h4 className="vd__h hand">o que rola</h4>
         <ul className="rola__list">
@@ -55,19 +58,10 @@ function Detail({ v }) {
 
       {v.unique && <Unique u={v.unique} />}
 
-      <div className="vd__grid">
-        <p className="vd__pitch vd__reveal">{v.pitch}</p>
-
-        <div className="vd__col vd__reveal">
-          <h4 className="vd__h hand">onde a gente dorme</h4>
-          <p className="vd__stay">{v.stay}</p>
-          <a className="btn vd__link" href={v.link} target="_blank" rel="noopener noreferrer">
-            {v.linkLabel}
-            <span className="btn__dot"><Icon name="out" size={18} /></span>
-          </a>
-        </div>
-      </div>
-
+      <a className="btn vd__link" href={v.link} target="_blank" rel="noopener noreferrer">
+        {v.linkLabel}
+        <span className="btn__dot"><Icon name="out" size={18} /></span>
+      </a>
 
       {v.story && <AntesDepois s={v.story} />}
     </div>

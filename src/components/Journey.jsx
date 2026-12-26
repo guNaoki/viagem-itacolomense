@@ -53,7 +53,6 @@ function Pics({ photos, scene }) {
             onLoad={(e) => wide(e.currentTarget.closest('figure'))}
           />
         </div>
-        <figcaption>{p.note}</figcaption>
       </figure>
     )
   }

@@ -111,7 +111,6 @@ export function Unique({ u }) {
         <figure className="polaroid uq__photo">
           <span className="tape" style={{ top: -12, left: '50%', transform: 'translateX(-50%) rotate(4deg)' }} />
           <img src={u.photo.src} srcSet={srcSetOf(u.photo.src)} sizes="(min-width: 900px) 280px, 44vw" alt={u.photo.note} loading="lazy" decoding="async" />
-          <figcaption>{u.photo.note}</figcaption>
         </figure>
       </div>
     </section>
@@ -136,7 +135,6 @@ export function AntesDepois({ s }) {
                   {s.before}
                 </span>
               )}
-              <figcaption>{old?.note || 'a galera de sempre'}</figcaption>
             </figure>
           ))}
         </div>
@@ -147,7 +145,6 @@ export function AntesDepois({ s }) {
         <figure className="polaroid ad__pic ad__pic--after">
           <span className="ad__tag hand">jan/27</span>
           <img src={s.after.src} srcSet={srcSetOf(s.after.src)} sizes="(min-width: 900px) 360px, 44vw" alt={s.after.note} loading="lazy" decoding="async" />
-          <figcaption>{s.after.note}</figcaption>
         </figure>
       </div>
     </section>

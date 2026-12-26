@@ -4,9 +4,8 @@
 .uq__title, .ad__title { font-size: clamp(36px, 7vw, 64px); margin: 6px 0 12px; }
 .uq__text { margin: 0; font-size: 18px; color: var(--ink-2); max-width: 30em; }
 .uq__art { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 10px; }
-.uq__photo { padding: 8px 8px 0; transform: rotate(3deg); }
+.uq__photo { padding: 8px; transform: rotate(3deg); }
 .uq__photo img { aspect-ratio: 4 / 5; }
-.uq__photo figcaption { font-size: 18px; }
 
 .art { width: 100%; height: auto; overflow: visible; }
 .art__fill .f1 { fill: var(--accent); opacity: 0.5; }
@@ -47,14 +46,13 @@
 .ad__kicker { margin: 0 auto; }
 .ad__title { max-width: 14em; }
 .ad__pair { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 4px; width: 100%; max-width: 820px; }
-.ad__pic { position: relative; padding: 8px 8px 0; text-align: left; }
+.ad__pic { position: relative; padding: 6px; text-align: left; }
 .ad__pic img, .ad__empty { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .ad__stack { display: grid; gap: 12px; }
 .ad__pic--before { transform: rotate(-3.5deg); }
 .ad__pic--before + .ad__pic--before { transform: rotate(2.5deg); }
 .ad__pic--before img { filter: sepia(0.35) saturate(0.8); }
 .ad__pic--after { transform: rotate(2.5deg); }
-.ad__pic figcaption { font-size: 18px; }
 .ad__tag { position: absolute; z-index: 2; top: -16px; right: -6px; padding: 2px 10px 4px; background: var(--ink); color: var(--paper); font-size: 20px; transform: rotate(6deg); }
 .ad__pic--after .ad__tag { background: var(--accent); color: #fff; }
 .ad__empty {
@@ -75,8 +73,7 @@
 .ad__arrow path { fill: none; stroke: var(--accent-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 900px) {
   .ad__pair { grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr); gap: 16px; }
-  .ad__pic { padding: 12px 12px 0; }
-  .ad__pic figcaption { font-size: 22px; }
+  .ad__pic { padding: 12px; }
 }
 
 /* telão: feixe do projetor, brilho da tela e luzinhas */
@@ -91,3 +88,16 @@
 @keyframes beam { 0%, 100% { opacity: 0.22; } 40% { opacity: 0.32; } 43% { opacity: 0.14; } 70% { opacity: 0.28; } }
 @keyframes glow { from { opacity: 0.35; } to { opacity: 0.7; } }
 @keyframes twinkle { from { opacity: 1; } to { opacity: 0.25; } }
+
+/* celular: fogão compacto e o "antes e depois" numa linha só (3 fotos, sem buraco) */
+@media (max-width: 759px) {
+  .uq { margin: 8px 0 20px; gap: 12px; }
+  .uq__title, .ad__title { font-size: 30px; margin: 2px 0 6px; }
+  .uq__text { font-size: 15.5px; }
+  .uq__photo img { aspect-ratio: 1; }
+  .ad { margin: 28px 0 0; }
+  .ad__pair { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .ad__stack { display: contents; }
+  .ad__arrow { display: none; }
+  .ad__tag { font-size: 16px; top: -12px; right: -2px; }
+}

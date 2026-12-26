@@ -30,8 +30,8 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
 - **Céu** (`src/gl/Sky.jsx`): WebGL puro, um triângulo em tela cheia. Lê o objeto mutável `sky` de
   `src/gl/sky-state.js` a cada quadro (fora do React). Cores/forma do horizonte por vibe vêm de `VIBES[x].sky`
   e são interpoladas com GSAP. O grão de papel é feito no shader.
-- **Seções** (ordem em `App.jsx`): Hero (curto) → Confirma → Info → Chacara → Journey → RouteSection → Money → Outro;
-  Dock (botão "Confirmar presença" + menu) e TopBar fixos. No celular (390×844) o botão de confirmar tem que aparecer sem rolar.
+- **Seções** (ordem em `App.jsx`): Hero (curto) → Confirma → Chacara (com o resumo visual `Glance`) → Journey → RouteSection → Money → Outro;
+  Dock (um botão por seção, sem menu) e TopBar fixos. No celular (390×844) o botão de confirmar tem que aparecer sem rolar.
 - **Vibe fixa em `chacara`** (`trip-context.jsx`). Os dados de cabanas/ody seguem no `trip.js`, mas nada na tela troca de vibe
   (seletor, `VibeFlood`, placar e `ConfirmVote` saíram).
 - **Jornada** (`Journey.jsx`): **rolagem normal, nada trava a tela** (decisão do dono do site — a versão com tela
@@ -67,7 +67,8 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
 - **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): nome + tô dentro/talvez/não dá, e o contador "quem vai" (meta 12,
   mínimo 9, teto 15; "talvez" soma e aparece hachurado). Dados numa planilha do Google via Apps Script (`scripts/votacao.gs`):
   POST em `text/plain`, leitura a cada 12 s com a aba visível. Sem `TRIP.voteUrl` = modo prévia. O nome normalizado é a chave.
-- **Antes de ir** (`Info.jsx`): contagem regressiva + perguntas e respostas de `TRIP.info`.
+- **Tudo num olhar** (`Glance.jsx`, dentro da chácara): contagem, os 4 dias, números e mala em desenhos (`TRIP.glance`).
+- **Fotos sem legenda** (decisão do dono): polaroids só com a foto; a descrição vai no `alt`.
 - **Datas**: sex 29/01 a seg 01/02/2027 (sex e sáb de manhã em Itacolomi, saída pra chácara sáb 13h30; a reserva da chácara é
   30/01 a 01/02, R$ 2.330). `TRIP.call` e `TRIP.facts` são o texto do topo.
 - **Desenhos dentro da parada**: um passo do roteiro pode ter `doing` (`{ t, art }`), que vira uma fileira de desenhos do

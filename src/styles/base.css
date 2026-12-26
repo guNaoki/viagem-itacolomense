@@ -165,13 +165,12 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .polaroid {
   margin: 0;
   background: #fffdf7;
-  padding: 10px 10px 0;
+  padding: 8px;
   box-shadow: 0 1px 1px rgba(28, 25, 23, 0.08), 0 12px 30px -12px rgba(120, 60, 10, 0.35);
   color: #1c1917;
   position: relative;
 }
 .polaroid img { width: 100%; height: 100%; object-fit: cover; background: #e9dcc4; }
-.polaroid figcaption { font-family: var(--f-hand); font-size: 21px; font-weight: 600; padding: 8px 4px 12px; line-height: 1.05; }
 :root[data-mode='night'] .polaroid { box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(251, 191, 36, 0.08); }
 
 /* Kylian Mbapeso (avatar do grupo do zap): figurinha redonda que boia */
@@ -187,4 +186,11 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* celular: seções mais juntas (a tela é curta, cada rolada tem que mostrar coisa) */
+@media (max-width: 759px) {
+  .sec { padding-top: 44px; padding-bottom: 36px; }
+  .h2 { font-size: clamp(38px, 10.5vw, 56px); }
+  .eyebrow { margin-bottom: 6px; }
 }

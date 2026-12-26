@@ -13,7 +13,7 @@ import './Mural.css'
   Tocar numa foto abre ela grande (Lightbox), dá pra passar pro lado lá dentro.
 */
 const TILT = [-1.8, 1.4, -1.1, 2, -1.6, 1.2, -0.9, 1.7]
-const MAX_M = 5 // celular: 1 grande + 4
+const MAX_M = 4 // celular: 1 grande + 3 numa linha
 const MAX_D = 6 // computador: 1 grande + 5 (grade de 3 colunas)
 
 export default function Mural({ photos, layout = 'grid', className = '' }) {
@@ -52,7 +52,6 @@ export default function Mural({ photos, layout = 'grid', className = '' }) {
                   {moreM > 0 && <span className="mural__more mural__more--m display">+{moreM}</span>}
                   {moreD > 0 && <span className="mural__more mural__more--d display">+{moreD}</span>}
                 </span>
-                <span className="mural__cap">{p.note}</span>
               </button>
             </li>
           )
@@ -108,7 +107,6 @@ function Lightbox({ photos, start, onClose }) {
           <figure className="lb__slide" key={p.src} onClick={(e) => e.target === e.currentTarget && onClose()}>
             <div className="polaroid lb__card">
               <img src={p.src} srcSet={p.srcSet || srcSetOf(p.src)} sizes="92vw" alt={p.note} loading={Math.abs(k - start) < 2 ? 'eager' : 'lazy'} decoding="async" />
-              <figcaption>{p.note}</figcaption>
             </div>
           </figure>
         ))}

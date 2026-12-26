@@ -90,7 +90,6 @@
 .lb__card { padding: 10px 10px 0; transform: rotate(-1deg); max-width: min(100%, 1100px); animation: lb-pop 0.5s var(--ease) both; }
 @keyframes lb-pop { from { transform: translateY(30px) rotate(-4deg) scale(0.94); } }
 .lb__card img { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 190px); object-fit: contain; }
-.lb__card figcaption { font-size: 24px; }
 .lb__count { position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; text-align: center; font-size: 22px; color: #fef3c7; pointer-events: none; }
 .lb__close, .lb__nav {
   position: absolute;
@@ -119,3 +118,11 @@
 .mural--masonry .mural__cap:empty { padding: 0 0 7px; }
 @media (min-width: 760px) { .mural--masonry { columns: 3; column-gap: 26px; } .mural--masonry .mural__item { margin-bottom: 30px; } }
 @media (min-width: 1200px) { .mural--masonry { columns: 4; } }
+
+/* celular: o mural da chácara ocupa pouca altura */
+@media (max-width: 899px) {
+  .mural--feature { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mural--feature .mural__item.is-big { grid-column: 1 / -1; }
+  .mural--feature .mural__card { padding: 5px; }
+  .mural--feature .mural__item.is-big .mural__img img { aspect-ratio: 16 / 11; }
+}

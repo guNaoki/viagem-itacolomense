@@ -101,3 +101,9 @@
 .money__others[open] summary::before { transform: rotate(45deg); }
 .money__others-in { display: grid; gap: 30px; padding-top: 16px; }
 .money__neutral { margin: 30px 0 0; color: var(--ink-2); font-size: 15px; max-width: 36em; }
+
+@media (max-width: 759px) {
+  .money__rule { margin-top: 18px; }
+  .money__sim { margin-top: 30px; gap: 12px; }
+  .money__split { margin-top: 36px; }
+}
