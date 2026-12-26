@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { TRIP, VIBES, VIBE_ORDER } from '../data/trip'
-import { useVotes, PRESENCE, CHOICES, PREVIEW } from '../lib/votes'
-import './Votacao.css'
+import { TRIP } from '../data/trip'
+import { useVotes, PRESENCE, PREVIEW } from '../lib/votes'
+import './Confirma.css'
 
 /*
-  Votação dentro do "Bora?":
-   (votação das vibes encerrada: a chácara venceu; sobrou só o quem vai)
-   1) Quem vai: contador até 12 (meta), com o mínimo (9) e o teto (15) marcados
-   2) Cédula: nome, se vai, e uma nota pra cada vibe (topo / pode ser / não curto)
-   3) Como tá: placar das vibes (topo = 1 ponto, pode ser = meio, não curto = 0)
+  Confirmação de presença, logo na primeira dobra:
+   1) Cédula: nome e se vai
+   2) Quem vai: contador até 12 (meta), com o mínimo (9) e o teto (15) marcados
 */
 const { min: MIN, base: GOAL, max: MAX } = TRIP.people
 
@@ -131,62 +129,25 @@ function Cedula({ myName, mine, vote }) {
   )
 }
 
-function ComoTa({ people }) {
-  const rows = VIBE_ORDER.map((id) => {
-    const got = people.map((p) => p.votes?.[id]).filter(Boolean)
-    const count = Object.fromEntries(CHOICES.map((c) => [c.id, got.filter((x) => x === c.id).length]))
-    const score = CHOICES.reduce((s, c) => s + count[c.id] * c.score, 0)
-    return { id, v: VIBES[id], count, score, n: got.length }
-  })
-  const best = Math.max(...rows.map((r) => r.score))
-  const most = Math.max(1, ...rows.map((r) => r.n))
-  const sorted = [...rows].sort((a, b) => b.score - a.score)
-
-  return (
-    <div className="ct">
-      <p className="ct__h hand">resultado final</p>
-      <p className="ct__win display">A <em>chácara</em> venceu!</p>
-      <ol className="ct__list">
-        {sorted.map((r) => (
-          <li key={r.id} className={`ct__row ${r.score === best && best > 0 ? 'is-lead' : ''}`} data-v={r.id}>
-            <span className="ct__name display">
-              {r.v.short}
-              {r.score === best && best > 0 && <span className="ct__lead hand">na frente</span>}
-            </span>
-            <span className="ct__pts">
-              {String(r.score).replace('.', ',')} <small>pts</small>
-            </span>
-            <span className="ct__track">
-              <span className="ct__fill" style={{ width: `${(r.score / most) * 100}%` }} />
-            </span>
-            <span className="ct__detail">
-              {CHOICES.map((c) => `${r.count[c.id]} ${c.label}`).join(' · ')}
-            </span>
-          </li>
-        ))}
-      </ol>
-      <p className="ct__how">votação encerrada. Valeu por votar, galera!</p>
-    </div>
-  )
-}
-
-export default function Votacao() {
+export default function Confirma() {
   const ref = useRef(null)
   const { people, status, vote, myName, mine } = useVotes(ref)
 
   return (
-    <div className="vot" id="votacao" ref={ref}>
-      {PREVIEW && (
-        <p className="vot__preview">
-          <b>prévia:</b> a planilha ainda não está ligada. Os votos de "Exemplo" são de mentira e o teu fica só neste aparelho.
-        </p>
-      )}
-      {status === 'error' && <p className="vot__preview">não deu pra carregar os votos agora. Tenta de novo daqui a pouco.</p>}
-      <QuemVai people={people} />
-      <div className="vot__grid">
-        <Cedula myName={myName} mine={mine} vote={vote} />
-        <ComoTa people={people} />
+    <section className="confirma" id="votacao" ref={ref} aria-label="Confirmar presença">
+      <div className="wrap vot">
+        <p className="confirma__call">{TRIP.call}</p>
+        {PREVIEW && (
+          <p className="vot__preview">
+            <b>prévia:</b> a planilha ainda não está ligada. As respostas de "Exemplo" são de mentira e a tua fica só neste aparelho.
+          </p>
+        )}
+        {status === 'error' && <p className="vot__preview">não deu pra carregar as respostas agora. Tenta de novo daqui a pouco.</p>}
+        <div className="vot__grid">
+          <Cedula myName={myName} mine={mine} vote={vote} />
+          <QuemVai people={people} />
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

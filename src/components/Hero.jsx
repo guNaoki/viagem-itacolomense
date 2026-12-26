@@ -1,20 +1,14 @@
 import { useRef } from 'react'
-import { useTrip } from '../lib/trip-context'
 import { gsap, SplitText, useGSAP, reduceMotion, drawIn } from '../lib/gsap'
 import { useFitText } from '../lib/useFitText'
 import { TRIP } from '../data/trip'
-import Countdown from './Countdown'
 import Doodle from './Doodle'
-import Icon from './Icons'
-import { scrollToEl } from '../lib/scroll'
-import Mbapeso from './Mbapeso'
 import './Hero.css'
 
 export default function Hero() {
-  const { v } = useTrip()
   const scope = useRef(null)
   const jan = useRef(null)
-  useFitText(jan, { max: 330, ratio: 0.97 })
+  useFitText(jan, { max: 190, ratio: 0.97 })
 
   // entrada cinematográfica (espera as fontes pra cortar as letras no lugar certo)
   useGSAP(
@@ -35,7 +29,7 @@ export default function Hero() {
           .from('.hero__year', { xPercent: 20, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, '-=.9')
           .from('.hero__hand-text', { clipPath: 'inset(-20% 100% -20% 0)', duration: 1.1, ease: 'power2.inOut' }, '-=.9')
           .add(drawIn('.hero__hand [data-draw]', { duration: 0.9 }), '-=.4')
-          .from('.hero__below > *', { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.9 }, '-=.9')
+          .from('.hero__below > li', { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.9 }, '-=.9')
       })
       // a entrada começa quando a tela de carregamento sai
       const fallback = setTimeout(intro, 4500)
@@ -52,15 +46,6 @@ export default function Hero() {
       })
     },
     { scope },
-  )
-
-  // a frase muda conforme a vibe
-  useGSAP(
-    () => {
-      if (reduceMotion()) return
-      gsap.from('.hero__swap', { y: 14, autoAlpha: 0, duration: 0.7, stagger: 0.06 })
-    },
-    { scope, dependencies: [v.id] },
   )
 
   return (
@@ -80,31 +65,11 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="hero__below">
-          <div className="hero__col">
-            <p className="lede hero__lede hero__swap" key={'s' + v.id}>{v.heroSub}</p>
-            <ul className="hero__notes">
-              <li><Doodle type="star" stroke={2.2} draw={false} /> {TRIP.people.min} a {TRIP.people.max} amigos</li>
-              <li><Doodle type="star" stroke={2.2} draw={false} /> {TRIP.dates} de 2027</li>
-              <li className="hero__swap" key={'l' + v.id}><Doodle type="star" stroke={2.2} draw={false} /> {v.heroLine}</li>
-            </ul>
-          </div>
-          <div className="hero__col hero__col--right">
-            <Countdown />
-            <div className="hero__go">
-              <button type="button" className="btn hero__cta" onClick={() => scrollToEl('#votacao', { offset: -60 })}>
-                Tô dentro?
-                <span className="btn__dot"><Icon name="arrowDown" size={20} /></span>
-              </button>
-              <Mbapeso caption="o Mbapeso tá dentro" className="mbapeso--hero" />
-            </div>
-            {/* alerta: datas acabando */}
-            <p className="hero__alert" role="note">
-              <span className="hero__alert-dot" aria-hidden="true" />
-              {TRIP.alert}
-            </p>
-          </div>
-        </div>
+        <ul className="hero__notes hero__below">
+          {TRIP.facts.map((t) => (
+            <li key={t}><Doodle type="star" stroke={2.2} draw={false} /> {t}</li>
+          ))}
+        </ul>
       </div>
     </section>
   )

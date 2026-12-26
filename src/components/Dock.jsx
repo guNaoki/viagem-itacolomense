@@ -1,27 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { useTrip } from '../lib/trip-context'
-import { VIBES, VIBE_ORDER } from '../data/trip'
 import { scrollToEl, onScrollY } from '../lib/scroll'
-import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
+import { ScrollTrigger, useGSAP } from '../lib/gsap'
 import './Dock.css'
 
 const SECTIONS = [
   { id: 'topo', label: 'Início' },
-  { id: 'vibe', label: 'As 3 vibes' },
+  { id: 'votacao', label: 'Confirmar' },
+  { id: 'info', label: 'Antes de ir' },
+  { id: 'chacara', label: 'A chácara' },
   { id: 'jornada', label: 'O fim de semana' },
   { id: 'rota', label: 'A estrada' },
   { id: 'caixa', label: 'O caixa' },
-  { id: 'votacao', label: 'Votar' },
 ]
 
-// Navbar inferior: seletor das 3 vibes + menu de seções.
+// Navbar inferior: botão de confirmar + menu de seções.
 export default function Dock() {
-  const { vibe, chooseVibe } = useTrip()
   const [shown, setShown] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('topo')
-  const seg = useRef(null)
-  const blob = useRef(null)
 
   useGSAP(() => {
     SECTIONS.forEach(({ id }) =>
@@ -39,13 +35,6 @@ export default function Dock() {
     return onScrollY((y) => setShown(y > h))
   }, [])
 
-  // a "gota" desliza até a vibe escolhida
-  useEffect(() => {
-    const btn = seg.current?.querySelector(`[data-v="${vibe}"]`)
-    if (!btn) return
-    gsap.to(blob.current, { x: btn.offsetLeft, width: btn.offsetWidth, duration: 0.7, ease: 'expo.out' })
-  }, [vibe, shown])
-
   useEffect(() => {
     if (!open) return
     const close = (e) => !e.target.closest('.dock') && setOpen(false)
@@ -54,7 +43,7 @@ export default function Dock() {
   }, [open])
 
   return (
-    <nav className={`dock ${shown ? 'is-shown' : ''}`} aria-label="Vibe e seções">
+    <nav className={`dock ${shown ? 'is-shown' : ''}`} aria-label="Confirmar e seções">
       {open && (
         <ul className="dock__sheet">
           {SECTIONS.map((s) => (
@@ -74,26 +63,9 @@ export default function Dock() {
         </ul>
       )}
       <div className="dock__bar">
-        <div className="dock__seg" role="radiogroup" aria-label="Trocar a vibe" ref={seg}>
-          <span className="dock__blob" ref={blob} aria-hidden="true" />
-          {VIBE_ORDER.map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="radio"
-              aria-checked={vibe === id}
-              data-v={id}
-              className="dock__vibe"
-              onClick={(e) => {
-                const r = e.currentTarget.getBoundingClientRect()
-                chooseVibe(id, { x: r.left + r.width / 2, y: r.top + r.height / 2, scrollTo: '#vibe' })
-              }}
-            >
-              <i className="dock__dot" aria-hidden="true" />
-              {VIBES[id].short}
-            </button>
-          ))}
-        </div>
+        <button type="button" className="dock__go" onClick={() => scrollToEl('#votacao', { offset: -60 })}>
+          Confirmar presença
+        </button>
         <button type="button" className="dock__menu" aria-expanded={open} aria-label="Seções" onClick={() => setOpen((o) => !o)}>
           <span />
           <span />

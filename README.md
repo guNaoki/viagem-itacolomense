@@ -1,7 +1,7 @@
 # Janeiro 2027 — o nosso fim de semana
 
-Site pra galera escolher a viagem de janeiro: 3 "vibes" (Chácara Alta Vista, Cabanas Bosque Encantado, Ody Park),
-o fim de semana contado parada por parada (com o trajeto grudado no topo), a estrada e a conta do caixa. Feito pra abrir no celular, pelo WhatsApp.
+Site da viagem de janeiro da galera: confirmar presença, o que precisa saber antes de ir, a chácara, o fim de semana
+parada por parada, a estrada e a conta do caixa. Feito pra abrir no celular, pelo WhatsApp.
 
 **No ar:** https://viagem-itacolomense.vercel.app
 **Repositório:** https://github.com/guNaoki/viagem-itacolomense
@@ -78,9 +78,6 @@ que o celular baixa) e aponte em `trip.js` como `'/img/arquivo.webp'`.
 Imagem em `public/og.jpg` (1200×630) e as tags em `index.html`. O WhatsApp guarda a prévia em cache por um tempo:
 pra ver uma prévia nova, mande o link com algo no fim (ex.: `?v=2`).
 
-### Link direto pra uma vibe
-`https://viagem-itacolomense.vercel.app/?vibe=cabanas` (ou `chacara`, `ody`).
-
 ---
 
 ## Estrutura
@@ -97,13 +94,13 @@ src/
   assets/jornada/       fotos que entram sozinhas na jornada
   gl/Sky.jsx            céu em WebGL (sol, pôr do sol, estrelas, fogueira, horizonte por vibe)
   lib/                  GSAP, rolagem, estado (vibe + dia/noite), utilitários
-  components/           Hero, VibePicker, Journey, RouteSection, Money, Outro, Dock (navbar), etc.
+  components/           Hero, Confirma, Info, Chacara, Journey, RouteSection, Money, Outro, Dock (navbar), etc.
   styles/base.css       cores, fontes e peças comuns (polaroid, fita, botões)
 ```
 
 Mais detalhes técnicos (decisões, armadilhas, como testar) estão no [CLAUDE.md](CLAUDE.md).
 
-## Votação (Google Sheets)
+## Confirmações (Google Sheets)
 
 Enquanto `TRIP.voteUrl` (em `src/data/trip.js`) estiver vazio, a votação roda em **modo prévia**: aparecem votos
 de "Exemplo" e o teu voto fica só no teu aparelho. Pra ligar de verdade:

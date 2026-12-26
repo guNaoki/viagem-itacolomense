@@ -6,13 +6,13 @@ import Sky from './gl/Sky'
 import TopBar from './components/TopBar'
 import Dock from './components/Dock'
 import Hero from './components/Hero'
-import Marquee from './components/Marquee'
-import VibePicker from './components/VibePicker'
+import Confirma from './components/Confirma'
+import Info from './components/Info'
+import Chacara from './components/Chacara'
 import Journey from './components/Journey'
 import RouteSection from './components/RouteSection'
 import Money from './components/Money'
 import Outro from './components/Outro'
-import VibeFlood from './components/VibeFlood'
 
 function Page() {
   const { vibe } = useTrip()
@@ -33,15 +33,15 @@ function Page() {
       <TopBar />
       <main>
         <Hero />
-        <Marquee />
-        <VibePicker />
+        <Confirma />
+        <Info />
+        <Chacara />
         <Journey />
         <RouteSection />
         <Money />
         <Outro />
       </main>
       <Dock />
-      <VibeFlood />
     </>
   )
 }

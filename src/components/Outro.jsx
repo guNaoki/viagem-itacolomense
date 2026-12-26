@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useTrip } from '../lib/trip-context'
 import { useReveal } from '../lib/useReveal'
-import Votacao from './Votacao'
+import { scrollToEl } from '../lib/scroll'
 import Mbapeso from './Mbapeso'
 import { TRIP } from '../data/trip'
 import Doodle from './Doodle'
@@ -22,7 +22,10 @@ export default function Outro() {
           <span data-split>Bora?</span>
           <Doodle type="underline" stroke={4} />
         </h2>
-        <Votacao />
+        <button type="button" className="btn" onClick={() => scrollToEl('#votacao', { offset: -60 })}>
+          Confirmar presença
+          <span className="btn__dot" aria-hidden="true">↑</span>
+        </button>
       </div>
       <footer className="outro__foot">
         <span>{TRIP.dates} · 2027</span>

@@ -237,7 +237,7 @@ export default function Journey() {
     <section className="jr" id="jornada" ref={scope}>
       <div className="sec jr__intro">
         <div className="wrap" key={vibe}>
-          <p className="eyebrow">passo 2 — o fim de semana</p>
+          <p className="eyebrow">o fim de semana</p>
           <h2 className="display h2" data-split>
             Como funciona o nosso <em>fim de semana?</em>
           </h2>

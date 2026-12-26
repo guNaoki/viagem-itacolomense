@@ -1,6 +1,6 @@
 # CLAUDE.md — Janeiro 2027 (viagem-itacolomense)
 
-Site de uma página pra um grupo de 9–15 amigos escolher a viagem de janeiro. Público: celular, via WhatsApp.
+Site de uma página pra um grupo de 9–15 amigos. A votação acabou (chácara venceu): agora o foco é **confirmar presença** e tirar dúvidas. Público: celular, via WhatsApp.
 Produção: https://viagem-itacolomense.vercel.app (Vercel publica sozinha a cada push na `main`).
 Instruções de uso pra humanos estão no README.md; este arquivo é o contexto técnico pra continuar o trabalho.
 
@@ -30,8 +30,10 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
 - **Céu** (`src/gl/Sky.jsx`): WebGL puro, um triângulo em tela cheia. Lê o objeto mutável `sky` de
   `src/gl/sky-state.js` a cada quadro (fora do React). Cores/forma do horizonte por vibe vêm de `VIBES[x].sky`
   e são interpoladas com GSAP. O grão de papel é feito no shader.
-- **Seções** (ordem em `App.jsx`): Hero → Marquee → VibePicker → Journey → RouteSection → Money → Outro; Dock (navbar) e
-  TopBar fixos. Seções que dependem da vibe usam `key={vibe}` no miolo pra remontar e reanimar.
+- **Seções** (ordem em `App.jsx`): Hero (curto) → Confirma → Info → Chacara → Journey → RouteSection → Money → Outro;
+  Dock (botão "Confirmar presença" + menu) e TopBar fixos. No celular (390×844) o botão de confirmar tem que aparecer sem rolar.
+- **Vibe fixa em `chacara`** (`trip-context.jsx`). Os dados de cabanas/ody seguem no `trip.js`, mas nada na tela troca de vibe
+  (seletor, `VibeFlood`, placar e `ConfirmVote` saíram).
 - **Jornada** (`Journey.jsx`): **rolagem normal, nada trava a tela** (decisão do dono do site — a versão com tela
   travada foi descartada por causar problemas). As paradas são blocos `.chap` um embaixo do outro; só o trajeto em
   miniatura (`.trip__bar`) é `position: sticky` no topo — compacto, **sem faixa de fundo**, na mesma linha da marca
@@ -39,7 +41,7 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   empurra o carrinho (`quickTo`) do meio do caminho anterior ao meio do próximo, acende o nó e chama
   `setMode(step.time)`. Os rótulos do trajeto são botões que rolam até a parada. Fotos: 1 foto = polaroid,
   várias = mural (`Mural`, layout `grid`), nenhuma = espaço reservado "em breve".
-- **Fotos em mural** (`Mural.jsx`): nada de faixa pra arrastar (decisão do dono). Layouts `feature` (VibePicker: 1 grande +
+- **Fotos em mural** (`Mural.jsx`): nada de faixa pra arrastar (decisão do dono). Layouts `feature` (Chacara: 1 grande +
   até 5, "+N" no último), `grid` (Jornada) e `masonry` (Galera, sem cortar). Tocar abre a foto grande (`Lightbox`,
   trava a rolagem com `lockScroll` de `scroll.js`).
 - **"O que rola"** (`Sketch.jsx`): cada item de `VIBES[x].doing` (`{ t, art }`) vira um desenho SVG à mão — mancha de
@@ -62,14 +64,12 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   Se faltar dinheiro, mostra o limite tracejado e o texto em laranja. Item com `minPeople` sai da conta abaixo desse número
   (futsabão da chácara só com 12+; com 9 aparece o aviso `cutNote`).
 
-- **Votação ENCERRADA (chácara venceu, reserva feita no Airbnb)**: só sobrou o "quem vai" (nome + tô dentro/talvez/não dá); placar virou "resultado final". Hero CTA = "Tô dentro?". Histórico: **Votação** (`Votacao.jsx` dentro do `Outro`, `src/lib/votes.js`): contador "quem vai" (meta 12, mínimo 9, teto 15; "talvez" soma no total e aparece hachurado),
-  cédula (nome, se vai, topo/pode ser/não curto pra cada vibe) e placar (topo 1, pode ser ½). Dados numa planilha do
-  Google via Apps Script (`scripts/votacao.gs`, passo a passo no README): POST em `text/plain` (sem checagem de CORS),
-  `LockService` no script, leitura a cada 12 s só com aba visível e seção por perto. Ligada na planilha do dono (`TRIP.voteUrl`). Sem `voteUrl` = modo prévia
-  (votos de exemplo no `localStorage`). Sem login: a pessoa digita o nome; o nome normalizado é a chave.
-
-- **Data e alerta**: a viagem é sex 29/01 a seg 01/02/2027 (sex e sáb de manhã em Itacolomi, saída pra chácara sáb 13h30; a reserva da chácara é 30/01 a 01/02) (`TRIP.dates`, contagem em `countdownTarget`); `TRIP.alert`
-  aparece numa tira amarela no Hero, abaixo do botão "Bora votar" e do Mbapeso ("as datas tão acabando..."). Chácara fechou em R$ 2.330.
+- **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): nome + tô dentro/talvez/não dá, e o contador "quem vai" (meta 12,
+  mínimo 9, teto 15; "talvez" soma e aparece hachurado). Dados numa planilha do Google via Apps Script (`scripts/votacao.gs`):
+  POST em `text/plain`, leitura a cada 12 s com a aba visível. Sem `TRIP.voteUrl` = modo prévia. O nome normalizado é a chave.
+- **Antes de ir** (`Info.jsx`): contagem regressiva + perguntas e respostas de `TRIP.info`.
+- **Datas**: sex 29/01 a seg 01/02/2027 (sex e sáb de manhã em Itacolomi, saída pra chácara sáb 13h30; a reserva da chácara é
+  30/01 a 01/02, R$ 2.330). `TRIP.call` e `TRIP.facts` são o texto do topo.
 - **Desenhos dentro da parada**: um passo do roteiro pode ter `doing` (`{ t, art }`), que vira uma fileira de desenhos do
   `Sketch` no meio da parada (hoje: dia livre nas Cabanas — futsabão, vôlei, ping-pong, baralho).
 - **Frases anti-dúvida** (`TRIP.notes`): o que os R$ 300 cobrem (Money), "transporte sai do caixa" (Rota) e o que

@@ -14,8 +14,18 @@ export const TRIP = {
   dates: '29/01 a 01/02',
   countdownTarget: '2027-01-29T08:00:00-03:00',
   countdownLabel: 'pro dia 29 chegar',
-  // alerta no topo do site
-  alert: 'A chácara venceu e a reserva já tá feita! Agora falta só confirmar quem vai: marca lá embaixo se tá dentro, talvez ou não dá.',
+  // primeira tela: chamada em cima do formulário de presença
+  call: 'A reserva tá feita. Falta só tu dizer se vai.',
+  facts: ['29/01 a 01/02', 'chácara em Londrina', 'R$ 300 por pessoa'],
+  // "antes de ir": as perguntas que todo mundo faz
+  info: [
+    { q: 'Quando?', a: 'De sexta 29/01 a segunda 01/02. Sexta e sábado de manhã em Itacolomi.' },
+    { q: 'Que horas a gente vai?', a: 'Sábado às 13h30 pra chácara: uns 75 km, ~1h15 de estrada.' },
+    { q: 'E a volta?', a: 'Domingo à noite pra quem trabalha segunda, ou segunda às 10h.' },
+    { q: 'Quanto é?', a: 'R$ 300 por pessoa, com lugar, transporte, comida e bebida. Como e quando pagar a gente combina no grupo.' },
+    { q: 'Onde dorme?', a: '3 quartos, 8 camas + colchões extras e 3 banheiros.' },
+    { q: 'O que levar?', a: 'Roupa de banho, toalha, itens de higiene e roupa pra jogar bola.' },
+  ],
   // frases que deixam explícito o que pode gerar dúvida
   notes: {
     // embaixo do "R$ 300 por pessoa"

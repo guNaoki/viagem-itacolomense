@@ -176,7 +176,7 @@ export default function RouteSection() {
   return (
     <section className="sec route" id="rota" ref={scope}>
       <div className="wrap" key={vibe}>
-        <p className="eyebrow">passo 3 — a estrada</p>
+        <p className="eyebrow">a estrada</p>
         <h2 className="display h2" data-split>
           Como a gente <em>chega lá?</em>
         </h2>
