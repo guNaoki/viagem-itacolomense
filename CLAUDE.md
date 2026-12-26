@@ -44,8 +44,11 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
 - **Fotos em mural** (`Mural.jsx`): nada de faixa pra arrastar (decisão do dono). Layouts `feature` (Chacara: 1 grande +
   até 5, "+N" no último), `grid` (Jornada) e `masonry` (Galera, sem cortar). Tocar abre a foto grande (`Lightbox`,
   trava a rolagem com `lockScroll` de `scroll.js`).
-- **"O que rola"** (`Sketch.jsx`): cada item de `VIBES[x].doing` (`{ t, art }`) vira um desenho SVG à mão — mancha de
-  cor fora do registro (risografia) + traço que se desenha (`pathLength="1"` + `drawIn`). Desenho novo = entrada no `ART`.
+- **Desenhos** (`Sketch.jsx`, peças em `sketch-parts.jsx`): "o que rola" (`VIBES[x].doing`) e "na mala" (`TRIP.glance.bag`), `{ t, art }`.
+  Montados em **camadas opacas de trás pra frente** (contorno `K`, detalhe `L`, mancha `F`, `Shade`, `Glow`, `Tube`), papel 160×130:
+  nenhuma linha pode atravessar outra forma e a cor encaixa no contorno (pedido do dono). `K` tem a classe `.k` e se desenha na entrada;
+  o tracejado é limpo no fim (senão sobra emenda aberta). O fogão (`Romance.jsx`) usa as mesmas peças. Desenho novo = função no `ART`.
+  Os desenhos antigos que só apareciam nas Cabanas/Ody saíram (estão no histórico do git).
   (Bilhete "imagina o sábado", carta na manga e seção de memes foram testados e descartados pelo dono.)
 - **Romance da vibe** (`Romance.jsx`, aparece se a vibe tiver os dados no `trip.js`): `unique` = "só a X tem" (desenho
   animado escolhido por `art`: `fogao` na Chácara, `telao` nas Cabanas — fogo/vapor/feixe/luzinhas em CSS `@keyframes`,

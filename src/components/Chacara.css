@@ -34,15 +34,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px 10px;
 }
-.rola__item { display: grid; justify-items: center; text-align: center; gap: 4px; min-width: 0; }
+.rola__item { display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; min-width: 0; }
 .rola__item:nth-child(even) .sketch { transform: rotate(3deg); }
 .rola__item:nth-child(odd) .sketch { transform: rotate(-2deg); }
 .rola__t { font-size: 20px; line-height: 1.05; }
 .sketch { width: 100%; max-width: 150px; height: auto; overflow: visible; }
-.sketch__fill .f1 { fill: var(--accent); opacity: 0.55; }
-.sketch__fill .f2 { fill: var(--gold); opacity: 0.75; }
-.sketch__fill .f3 { fill: var(--coral); opacity: 0.75; }
-.sketch__ink > * { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 700px) {
   .rola__list { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 24px; }
   .rola__t { font-size: 23px; }

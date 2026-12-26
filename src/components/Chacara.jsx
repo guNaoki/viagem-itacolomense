@@ -17,18 +17,24 @@ function Detail({ v }) {
       gsap.from('.vd__head > *', { y: 30, autoAlpha: 0, stagger: 0.07, duration: 0.9, delay: 0.2 })
       gsap.from('.mural__item', { y: 120, rotate: (i) => (i % 2 ? 14 : -14), autoAlpha: 0, stagger: 0.07, duration: 1.1, delay: 0.3, ease: 'back.out(1.3)' })
       gsap.from('.vd__reveal', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.8, delay: 0.5 })
-      // desenhos do "o que rola": a mancha de cor aparece e o traço se desenha
-      const st = { trigger: '.rola', start: 'top 80%', once: true }
-      gsap.from('.rola__item', { y: 30, autoAlpha: 0, stagger: 0.1, duration: 0.8, scrollTrigger: st })
-      gsap.from('.sketch__fill > *', { scale: 0.6, autoAlpha: 0, transformOrigin: '50% 50%', stagger: 0.05, duration: 0.9, delay: 0.3, ease: 'back.out(1.6)', scrollTrigger: st })
-      drawIn('.sketch__ink > *', { duration: 1.3, stagger: 0.025, scrollTrigger: st })
+      // desenhos: o contorno se traça e a cor entra; no fim limpa o tracejado, pra emenda ficar perfeita
+      const sketch = (box, trigger) => {
+        const scrollTrigger = { trigger, start: 'top 85%', once: true }
+        drawIn(`${box} .k`, { duration: 1.1, stagger: { amount: 0.7 }, clearProps: 'strokeDasharray,strokeDashoffset', scrollTrigger })
+        gsap.from(`${box} .k`, { fillOpacity: 0, duration: 0.5, delay: 0.7, clearProps: 'fillOpacity', scrollTrigger })
+        gsap.from(`${box} .x`, { opacity: 0, duration: 0.6, delay: 0.9, clearProps: 'opacity', scrollTrigger })
+      }
+      gsap.from('.rola__item', { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.8, scrollTrigger: { trigger: '.rola', start: 'top 85%', once: true } })
+      sketch('.gl__bag', '.gl__bag')
+      sketch('.rola', '.rola')
+      sketch('.fogao', '.fogao')
       // detalhe único e antes/depois: o texto sobe, as polaroids caem girando, o desenho se traça
       gsap.utils.toArray('.uq, .ad').forEach((el) => {
         const t = { trigger: el, start: 'top 78%', once: true }
         gsap.from(el.querySelectorAll('.uq__copy > *, .ad__kicker, .ad__title'), { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.9, scrollTrigger: t })
         gsap.from(el.querySelectorAll('.polaroid'), { y: 70, rotate: (i) => (i % 2 ? 12 : -12), autoAlpha: 0, stagger: 0.18, duration: 1.1, delay: 0.2, ease: 'back.out(1.4)', scrollTrigger: t })
       })
-      drawIn('.fogao__ink > *, .art__ink > *, .ad__arrow path', { duration: 1.4, stagger: 0.04, scrollTrigger: { trigger: '.uq', start: 'top 75%', once: true } })
+      drawIn('.art__ink > *, .ad__arrow path', { duration: 1.4, stagger: 0.04, scrollTrigger: { trigger: '.ad', start: 'top 75%', once: true } })
     },
     { scope: ref },
   )

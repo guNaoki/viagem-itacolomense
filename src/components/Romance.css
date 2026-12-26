@@ -11,13 +11,12 @@
 .art__fill .f1 { fill: var(--accent); opacity: 0.5; }
 .art__fill .f2 { fill: var(--gold); opacity: 0.5; }
 .art__ink > * { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.fogao__fill .f1 { fill: var(--accent); opacity: 0.55; }
-.fogao__fill .f2 { fill: var(--gold); opacity: 0.5; }
-.fogao__ink > *, .fogao__steam > * { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.fogao__steam > * { stroke-width: 2; opacity: 0; }
+.fogao { width: 100%; height: auto; overflow: visible; }
+.fogao__steam > * { fill: none; stroke: #1c1917; stroke-linecap: round; }
+.fogao__steam > * { stroke-width: 2.6; opacity: 0; }
 .fl { transform-box: fill-box; transform-origin: 50% 100%; }
-.fl--1 { fill: var(--coral); }
-.fl--2 { fill: var(--gold); }
+.fl--1 { fill: #f4793b; }
+.fl--2 { fill: #fbbf24; }
 .fl--3 { fill: #fff3c4; }
 /* fogo e vapor só se mexem com o desenho na tela */
 .fogao.is-on .fl--1 { animation: flick 1.1s ease-in-out infinite alternate; }

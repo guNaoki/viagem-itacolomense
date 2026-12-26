@@ -32,10 +32,10 @@ export const TRIP = {
       { big: '3', t: 'banheiros' },
     ],
     bag: [
-      { art: 'cascata', t: 'roupa de banho' },
+      { art: 'banho', t: 'roupa de banho' },
       { art: 'toalha', t: 'toalha' },
       { art: 'escova', t: 'higiene' },
-      { art: 'futebol', t: 'roupa de jogo' },
+      { art: 'uniforme', t: 'roupa de jogo' },
     ],
     note: 'Como e quando pagar a gente combina no grupo.',
   },
