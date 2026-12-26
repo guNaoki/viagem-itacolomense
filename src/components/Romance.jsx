@@ -119,24 +119,27 @@ export function Unique({ u }) {
 }
 
 export function AntesDepois({ s }) {
-  const old = ANTES_PHOTOS[0]
   return (
     <section className="ad" aria-label={s.title}>
       <p className="ad__kicker hand">{s.kicker}</p>
       <h4 className="ad__title display">{s.title}</h4>
       <div className="ad__pair">
-        <figure className="polaroid ad__pic ad__pic--before">
-          <span className="ad__tag hand">antes</span>
-          {old ? (
-            <img src={old.src} alt={old.note} loading="lazy" decoding="async" />
-          ) : (
-            <span className="ad__empty">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.2h6.8L17 8.5h3v10H4z" /><circle cx="12" cy="13.3" r="3.3" /></svg>
-              {s.before}
-            </span>
-          )}
-          <figcaption>{old?.note || 'a galera de sempre'}</figcaption>
-        </figure>
+        <div className="ad__stack">
+          {(ANTES_PHOTOS.length ? ANTES_PHOTOS : [null]).map((old, i) => (
+            <figure className="polaroid ad__pic ad__pic--before" key={old?.src || 'vazio'}>
+              {i === 0 && <span className="ad__tag hand">antes</span>}
+              {old ? (
+                <img src={old.src} alt={old.note} loading="lazy" decoding="async" />
+              ) : (
+                <span className="ad__empty">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.2h6.8L17 8.5h3v10H4z" /><circle cx="12" cy="13.3" r="3.3" /></svg>
+                  {s.before}
+                </span>
+              )}
+              <figcaption>{old?.note || 'a galera de sempre'}</figcaption>
+            </figure>
+          ))}
+        </div>
         <svg className="ad__arrow" viewBox="0 0 80 40" aria-hidden="true">
           <path pathLength="1" d="M4 26 Q30 2 66 18" />
           <path pathLength="1" d="M56 8 L68 18 L54 26" />

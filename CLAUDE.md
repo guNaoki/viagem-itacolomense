@@ -68,7 +68,7 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   `LockService` no script, leitura a cada 12 s só com aba visível e seção por perto. Ligada na planilha do dono (`TRIP.voteUrl`). Sem `voteUrl` = modo prévia
   (votos de exemplo no `localStorage`). Sem login: a pessoa digita o nome; o nome normalizado é a chave.
 
-- **Data e alerta**: a viagem é sáb 30/01 a seg 01/02/2027 (`TRIP.dates`, contagem em `countdownTarget`); `TRIP.alert`
+- **Data e alerta**: a viagem é sex 29/01 a seg 01/02/2027 (sex e sáb de manhã em Itacolomi, saída pra chácara sáb 13h30; a reserva da chácara é 30/01 a 01/02) (`TRIP.dates`, contagem em `countdownTarget`); `TRIP.alert`
   aparece numa tira amarela no Hero, abaixo do botão "Bora votar" e do Mbapeso ("as datas tão acabando..."). Chácara fechou em R$ 2.330.
 - **Desenhos dentro da parada**: um passo do roteiro pode ter `doing` (`{ t, art }`), que vira uma fileira de desenhos do
   `Sketch` no meio da parada (hoje: dia livre nas Cabanas — futsabão, vôlei, ping-pong, baralho).

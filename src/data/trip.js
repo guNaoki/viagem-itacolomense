@@ -10,10 +10,10 @@ import { withSrcSet } from '../lib/img'
 
 export const TRIP = {
   // Contagem regressiva: até quando? (fuso de Brasília)
-  // data da viagem: sábado 30/01 a segunda 01/02 (a única data livre da chácara)
-  dates: '30/01 a 01/02',
-  countdownTarget: '2027-01-30T08:00:00-03:00',
-  countdownLabel: 'pro dia 30 chegar',
+  // data da viagem: sexta 29/01 (em Itacolomi) a segunda 01/02; a chácara é de 30/01 a 01/02 (única data livre)
+  dates: '29/01 a 01/02',
+  countdownTarget: '2027-01-29T08:00:00-03:00',
+  countdownLabel: 'pro dia 29 chegar',
   // alerta no topo do site
   alert: 'A chácara venceu e a reserva já tá feita! Agora falta só confirmar quem vai: marca lá embaixo se tá dentro, talvez ou não dá.',
   // frases que deixam explícito o que pode gerar dúvida
@@ -314,10 +314,10 @@ export const ITINERARIES = {
   r1: {
     id: 'r1',
     tab: 'Roteiro 1',
-    tabNote: 'sábado em família primeiro',
+    tabNote: 'Itacolomi em família primeiro',
     steps: (v) => [
-      { short: 'Itacolomi', when: 'sáb 30/01 · de dia', title: 'Família em Novo Itacolomi', text: 'Encontro e almoço com as famílias e as crianças. Onde tudo começa.', icon: 'home', scene: 'itacolomi', time: 'day' },
-      { short: 'Estrada', when: 'sáb 30/01 · 18h', title: 'Pé na estrada', text: 'A galera pega a estrada junta rumo a Londrina/Cambé. 75 km, ~1h15 de playlist.', icon: 'car', scene: 'estrada', time: 'day' },
+      { short: 'Itacolomi', when: 'sex 29/01 e sáb 30/01', title: 'Família em Novo Itacolomi', text: 'Sexta e sábado de manhã com as famílias e as crianças. Onde tudo começa.', icon: 'home', scene: 'itacolomi', time: 'day' },
+      { short: 'Estrada', when: 'sáb 30/01 · 13h30', title: 'Pé na estrada', text: 'A galera pega a estrada junta rumo a Londrina/Cambé. 75 km, ~1h15 de playlist.', icon: 'car', scene: 'estrada', time: 'day' },
       { short: 'Sarau', when: 'sábado · noite', title: isCab(v) ? 'Fogueira acesa' : 'Chegada e sarau', text: isCab(v) ? 'Chegada nas cabanas, jantar, roda de fogueira, violão e filme no telão.' : 'Chegada na chácara, jantar, jogos e sarau com violão e ukulele até cansar.', icon: 'fire', scene: 'sarau', time: 'night' },
       { short: 'Dia livre', when: 'dom 31/01 · o dia todo', title: 'Dia livre só nosso', text: isCab(v) ? CAB_DIA : 'Futebol na grama, piscina, churrasco e a tarde de futebol de sabão.', icon: 'sun', scene: 'dia', time: 'day', doing: isCab(v) ? CAB_DOING : undefined },
       { short: 'Volta', when: 'dom à noite ou seg 01/02 · 10h', title: 'Cada um no seu ritmo', text: `Quem trabalha segunda cedo volta domingo à noite; quem puder emendar dorme ${lugar(v)} e sai segunda às 10h.`, icon: 'moon', scene: 'ritmo', time: 'day' },

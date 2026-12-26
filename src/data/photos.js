@@ -41,7 +41,7 @@ Object.keys(srcs)
 
 /* ------------------------------------------------------------------
    FOTOS ANTIGAS DA GALERA ("antes e depois" da Chácara)
-   Joga em src/assets/antes/ — a primeira (em ordem de nome) vira o "antes".
+   Joga em src/assets/antes/ — todas empilham no "antes", em ordem de nome.
    Legenda pelo nome do arquivo: "01-a-gente-em-2019.jpg" -> "a gente em 2019"
 ------------------------------------------------------------------- */
 const antes = import.meta.glob('../assets/antes/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
