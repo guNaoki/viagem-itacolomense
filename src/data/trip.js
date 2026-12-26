@@ -14,9 +14,14 @@ export const TRIP = {
   dates: '29/01 a 01/02',
   countdownTarget: '2027-01-29T08:00:00-03:00',
   countdownLabel: 'pro dia 29 chegar',
-  // primeira tela: chamada em cima do formulário de presença
-  call: 'A reserva tá feita. Falta só tu dizer se vai.',
-  facts: ['29/01 a 01/02', 'chácara em Londrina', 'R$ 300 por pessoa'],
+  // primeira tela: o bilhete (a parte de cima; embaixo do picote fica a resposta)
+  ticket: {
+    photo: '/img/chacara-1.webp',
+    alt: 'Piscina com cascata e gramado da chácara',
+    from: 'Itacolomi',
+    to: 'Londrina',
+    cells: [['quando', '29/01 a 01/02'], ['saída sáb', '13h30'], ['com tudo', 'R$ 300']],
+  },
   // "tudo num olhar" (dentro da chácara): os dias, os números e a mala
   glance: {
     days: [
@@ -47,8 +52,8 @@ export const TRIP = {
     details: 'Os detalhes (como e quando pagar) a gente ainda conversa no grupo.',
     // embaixo dos jeitos de ir (o transporte sai do caixa)
     transport: 'O transporte já tá dentro dos R$ 300: gasolina, carro, ônibus ou Uber, sai tudo do caixa.',
-    // na votação, embaixo do "vai?"
-    confirm: '"Tô dentro" conta pros 12: quer dizer que tu vai e entra com os R$ 300. Teu nome e tua resposta aparecem pra galera.',
+    // no bilhete, embaixo do nome de quem diz "tô dentro"
+    confirm: '"Tô dentro" quer dizer que tu vai e entra com os R$ 300. Teu nome e tua resposta aparecem pra galera.',
   },
   people: { min: 9, base: 12, scenarios: [9, 12, 15] },
   // Votação: endereço do web app do Google Apps Script (ver scripts/votacao.gs).

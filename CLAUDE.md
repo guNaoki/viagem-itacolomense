@@ -31,7 +31,7 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   `src/gl/sky-state.js` a cada quadro (fora do React). Cores/forma do horizonte por vibe vêm de `VIBES[x].sky`
   e são interpoladas com GSAP. O grão de papel é feito no shader.
 - **Seções** (ordem em `App.jsx`): Hero (curto) → Confirma → Chacara (com o resumo visual `Glance`) → Journey → RouteSection → Money → Outro;
-  Dock (um botão por seção, sem menu) e TopBar fixos. No celular (390×844) o botão de confirmar tem que aparecer sem rolar.
+  Dock (um botão por seção, sem menu) e TopBar fixos. No celular (390×844) os três botões de resposta têm que aparecer sem rolar.
 - **Vibe fixa em `chacara`** (`trip-context.jsx`). Os dados de cabanas/ody seguem no `trip.js`, mas nada na tela troca de vibe
   (seletor, `VibeFlood`, placar e `ConfirmVote` saíram).
 - **Jornada** (`Journey.jsx`): **rolagem normal, nada trava a tela** (decisão do dono do site — a versão com tela
@@ -68,17 +68,20 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   Se faltar dinheiro, mostra o limite tracejado e o texto em laranja. Item com `minPeople` sai da conta abaixo desse número
   (futsabão da chácara só com 12+; com 9 aparece o aviso `cutNote`).
 
-- **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): nome + tô dentro/talvez/não dá, e o contador "quem vai" (meta 12,
-  mínimo 9, **sem teto** — pedido do dono; "talvez" soma e aparece hachurado). Dados numa planilha do Google via Apps Script (`scripts/votacao.gs`):
+- **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): mistura escolhida pelo dono. **Bilhete** (`TRIP.ticket`: foto, trajeto, data; embaixo
+  do picote uma coisa por vez: "tu vai?" → nome → carimbo com a resposta) e **folha "Quem vai"** (um nome por linha, a próxima é "teu nome aqui",
+  e os "talvez" listados no fim). Só "tô dentro" conta pra meta de 12; mínimo 9, **sem teto** (pedido do dono). Quem já respondeu no
+  aparelho cai direto no carimbo, com "mudar minha resposta". Dados numa planilha do Google via Apps Script (`scripts/votacao.gs`):
   POST em `text/plain`, leitura a cada 12 s com a aba visível. Sem `TRIP.voteUrl` = modo prévia. O nome normalizado é a chave.
+  Se o endereço responder 403 com tudo certo na implantação, rodar `doGet` no editor pra autorizar de novo.
 - **Tudo num olhar** (`Glance.jsx`, dentro da chácara): contagem, os 4 dias, números e mala em desenhos (`TRIP.glance`).
 - **Fotos sem legenda** (decisão do dono): polaroids só com a foto; a descrição vai no `alt`.
 - **Datas**: sex 29/01 a seg 01/02/2027 (sex e sáb de manhã em Itacolomi, saída pra chácara sáb 13h30; a reserva da chácara é
-  30/01 a 01/02, R$ 2.330). `TRIP.call` e `TRIP.facts` são o texto do topo.
+  30/01 a 01/02, R$ 2.330). O texto do topo fica em `TRIP.ticket`.
 - **Desenhos dentro da parada**: um passo do roteiro pode ter `doing` (`{ t, art }`), que vira uma fileira de desenhos do
   `Sketch` no meio da parada (hoje: dia livre nas Cabanas — futsabão, vôlei, ping-pong, baralho).
 - **Frases anti-dúvida** (`TRIP.notes`): o que os R$ 300 cobrem (Money), "transporte sai do caixa" (Rota) e o que
-  "tô dentro" significa + nome visível (Votação). Chácara tem só o Roteiro 1. Sobra aparece como "comida e bebida (sobra)",
+  "tô dentro" significa + nome visível (Bilhete). Chácara tem só o Roteiro 1. Sobra aparece como "comida e bebida (sobra)",
   sem valor por pessoa.
 - **Parada só com texto**: `photo: false` no passo do roteiro tira a coluna de foto (`.chap--solo`), ex.: "Volta pra casa" do Ody.
 - **Foto única na jornada**: se for deitada (paisagem), a polaroid fica larga e sem corte (`.chap__one.is-wide`, decidido
@@ -113,7 +116,7 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   dá folga pra não cortar itálico/acento/perna do "g"). O título do Hero desfaz o split ao fim da entrada.
 - **Rabiscos** (`Doodle.jsx`): o caminho é recalculado no tamanho real do SVG (ResizeObserver). Não voltar a usar
   `preserveAspectRatio="none"` + `vector-effect` com dash — o traço quebra em pedaços.
-- "Janeiro" do Hero usa `useFitText` (ajusta o font-size à largura) — não trocar por `vw` fixo.
+- "Janeiro 2027" do Hero usa `useFitText` (ajusta o font-size à largura) — não trocar por `vw` fixo.
 - `vite-imagetools` está com `cache: { enabled: false }` porque no Windows o cache dava "Input file is missing".
 - No Windows o `npm run dev` segura arquivos em `src/assets`: pare o servidor pra apagar fotos.
 - Prévia do link: `og:image` precisa de URL **absoluta** (`https://viagem-itacolomense.vercel.app/og.jpg`).

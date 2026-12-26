@@ -25,3 +25,5 @@
   text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 8px var(--paper);
 }
 .top__mark i { color: var(--accent); font-style: normal; padding: 0 1px; }
+.top:not(.is-shown) .top__mark { opacity: 0; visibility: hidden; }
+.top__mark { transition: opacity 0.3s, visibility 0.3s; }

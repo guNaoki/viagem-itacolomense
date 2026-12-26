@@ -1,151 +1,201 @@
 import { useEffect, useRef, useState } from 'react'
 import { TRIP } from '../data/trip'
-import { useVotes, PRESENCE, PREVIEW } from '../lib/votes'
+import { useVotes, keyOf, PRESENCE, PREVIEW } from '../lib/votes'
+import { scrollToEl } from '../lib/scroll'
+import Doodle from './Doodle'
 import './Confirma.css'
 
 /*
-  Confirmação de presença, logo na primeira dobra:
-   1) Cédula: nome e se vai
-   2) Quem vai: contador até 12 (meta), com o mínimo (9) marcado; sem teto, passou de 12 a fileira cresce
+  Confirmação de presença, logo na primeira tela:
+   1) Bilhete: a viagem em cima do picote; embaixo, uma coisa por vez: "tu vai?" -> nome -> carimbo
+   2) Folha "quem vai": um nome por linha, a próxima linha é a tua, e os "talvez" no fim
+  Só "tô dentro" conta pra meta (12). Mínimo 9, sem teto: passou de 12, a folha cresce.
 */
 const { min: MIN, base: GOAL } = TRIP.people
+const plural = (n) => (n > 1 ? 'm' : '')
 
-// "talvez" entra na conta total, mas aparece hachurado (ainda não é certeza)
-function QuemVai({ people }) {
-  const ins = people.filter((p) => p.presence === 'in')
-  const maybe = people.filter((p) => p.presence === 'maybe')
-  const sure = ins.length
-  const n = sure + maybe.length
-  let msg
-  if (n < MIN) msg = <>faltam <b>{MIN - n}</b> pro mínimo ({MIN}) e <b>{GOAL - n}</b> pra fechar em {GOAL}</>
-  else if (n < GOAL) msg = <>já dá pra ir! faltam <b>{GOAL - n}</b> pra fechar em {GOAL}</>
-  else if (sure < GOAL) msg = <>falta{GOAL - sure > 1 ? 'm' : ''} <b>{GOAL - sure}</b> confirmar pra fechar em {GOAL}</>
-  else msg = <>bateu a meta de <b>{GOAL}</b>! e quem quiser ainda pode vir</>
+// o que aparece depois do carimbo
+const AFTER = {
+  in: (place) => (place > GOAL ? `Lugar ${place}` : `Lugar ${place} de ${GOAL}`),
+  maybe: () => 'Decidiu? Muda aqui.',
+  out: () => 'Se der, é só mudar.',
+}
+
+function Bilhete({ status, people, myName, mine, vote }) {
+  const [step, setStep] = useState('') // '' = segue a planilha | ask | name
+  const [presence, setPresence] = useState('')
+  const [name, setName] = useState(myName)
+  const [state, setState] = useState('') // '' | saving | error
+  const [fresh, setFresh] = useState(false) // acabou de responder: o carimbo bate
+  const input = useRef(null)
+  const answered = mine && PRESENCE[mine.presence]
+  const now = step || (answered ? 'done' : 'ask')
+
+  const pick = (id) => {
+    setPresence(id)
+    setState('')
+    setStep('name')
+  }
+  useEffect(() => {
+    if (step === 'name') input.current?.focus({ preventScroll: true })
+  }, [step])
+
+  const send = async (e) => {
+    e.preventDefault()
+    const who = name.trim().slice(0, 40)
+    if (!who || state === 'saving') return
+    setState('saving')
+    // quem já tinha votado nas chácaras não perde o voto antigo
+    const old = people.find((p) => keyOf(p.name) === keyOf(who))
+    const ok = await vote({ name: who, presence, votes: old?.votes || {} })
+    setState(ok ? '' : 'error')
+    if (ok) {
+      setFresh(true)
+      setStep('')
+    }
+  }
+
+  // quem já respondeu neste celular: espera a planilha antes de perguntar de novo
+  if (status === 'loading' && myName && !step)
+    return <div className="bil__stub"><p className="bil__wait hand">procurando teu nome na lista…</p></div>
+
+  if (now === 'done') {
+    const place = people.filter((p) => p.presence === 'in').findIndex((p) => keyOf(p.name) === keyOf(mine.name)) + 1
+    return (
+      <div className="bil__stub bil__stub--done" aria-live="polite">
+        <div className="bil__who">
+          <p className="bil__lbl">passageiro</p>
+          <p className="bil__name hand">{mine.name}</p>
+          <p className="bil__after">{AFTER[mine.presence](place)}</p>
+        </div>
+        <p className={`stamp stamp--${mine.presence} ${fresh ? 'is-fresh' : ''}`}>{PRESENCE[mine.presence]}</p>
+        <button type="button" className="bil__link" onClick={() => setStep('ask')}>mudar minha resposta</button>
+      </div>
+    )
+  }
+
+  if (now === 'name')
+    return (
+      <form className="bil__stub bil__step" onSubmit={send} key="name">
+        <label className="bil__ask display" htmlFor="bil-nome">{presence === 'in' ? 'Boa! E teu nome?' : 'E teu nome?'}</label>
+        <input
+          id="bil-nome"
+          ref={input}
+          className="bil__input"
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value)
+            setState('')
+          }}
+          placeholder="como a galera te chama"
+          maxLength={40}
+          autoComplete="given-name"
+          enterKeyHint="done"
+          required
+        />
+        <p className="bil__hint">{presence === 'in' ? TRIP.notes.confirm : 'Teu nome e tua resposta aparecem pra galera.'}</p>
+        <button type="submit" className="opt opt--send" disabled={state === 'saving'}>
+          {state === 'saving' ? 'mandando…' : `Confirmar: ${PRESENCE[presence]}`}
+        </button>
+        {state === 'error' && <p className="bil__err" role="alert">Não foi. Confere a internet e tenta de novo.</p>}
+        <button type="button" className="bil__link" onClick={() => setStep('ask')}>trocar resposta</button>
+      </form>
+    )
 
   return (
-    <div className={`qv ${n >= GOAL ? 'is-done' : ''}`}>
-      <p className="qv__h hand">quem vai</p>
-      <p className="qv__count">
-        <strong className="display">{n}</strong>
-        <span className="qv__of">de <b>{GOAL}</b></span>
-      </p>
-      {maybe.length > 0 && (
-        <p className="qv__split">
-          <i className="qv__key is-in" /> {sure} {sure === 1 ? 'confirmado' : 'confirmados'}
-          <i className="qv__key is-maybe" /> {maybe.length} talvez
-        </p>
-      )}
-      <ol className="qv__slots" aria-label={`${sure} confirmados e ${maybe.length} talvez, de ${GOAL}`}>
-        {Array.from({ length: Math.max(GOAL, n) }, (_, i) => (
-          <li
-            key={i}
-            className={`qv__slot ${i < sure ? 'is-in' : i < n ? 'is-maybe' : ''} ${i === MIN - 1 ? 'is-min' : ''} ${i === GOAL - 1 ? 'is-goal' : ''}`}
-            title={i < sure ? ins[i]?.name : maybe[i - sure]?.name}
-          >
-            {i === MIN - 1 && <span className="qv__mark hand">mínimo</span>}
-            {i === GOAL - 1 && <span className="qv__mark hand">meta</span>}
-          </li>
+    <div className="bil__stub bil__step" key="ask">
+      <p className="bil__ask display">E aí, tu vai?</p>
+      <div className="bil__opts">
+        {Object.entries(PRESENCE).map(([id, label]) => (
+          <button key={id} type="button" className={`opt opt--${id}`} onClick={() => pick(id)}>{label}</button>
         ))}
+      </div>
+      {step === 'ask' && answered && <button type="button" className="bil__link" onClick={() => setStep('')}>deixa como tá</button>}
+    </div>
+  )
+}
+
+function Folha({ people, mine, status }) {
+  const ins = people.filter((p) => p.presence === 'in')
+  const maybe = people.filter((p) => p.presence === 'maybe')
+  const n = ins.length
+  const isMe = (p) => mine && keyOf(p.name) === keyOf(mine.name)
+  const invite = !mine || mine.presence === 'maybe' // ainda dá pra convidar pra próxima linha
+  const lines = Math.max(GOAL, n + (invite ? 1 : 0))
+  let msg
+  if (n < MIN) msg = <>falta{plural(MIN - n)} <b>{MIN - n}</b> pro mínimo ({MIN}) e <b>{GOAL - n}</b> pra fechar {GOAL}</>
+  else if (n < GOAL) msg = <>já dá pra ir! falta{plural(GOAL - n)} <b>{GOAL - n}</b> pra fechar {GOAL}</>
+  else msg = <>fechou {GOAL}! e quem quiser ainda pode vir</>
+
+  return (
+    <div className="folha">
+      <span className="tape" style={{ top: -12, left: '38%', transform: 'rotate(-3deg)' }} />
+      <div className="folha__top">
+        <h2 className="folha__h display">Quem vai</h2>
+        {status !== 'loading' && <p className="folha__n"><b>{n}</b> {n > GOAL ? 'dentro' : `de ${GOAL}`}</p>}
+      </div>
+      <ol className="folha__list">
+        {Array.from({ length: lines }, (_, i) => {
+          const p = ins[i]
+          if (p) return <li key={i} className={isMe(p) ? 'is-me' : ''}><span className="hand" title={p.name}>{p.name}</span></li>
+          if (i === n && invite && status !== 'loading')
+            return (
+              <li key={i} className="is-next">
+                <button type="button" className="hand" onClick={() => scrollToEl('#bilhete', { offset: -70 })}>{mine ? 'e tu?' : 'teu nome aqui'}</button>
+              </li>
+            )
+          return <li key={i} />
+        })}
       </ol>
-      <p className="qv__msg">{msg}</p>
-      {n > 0 && (
-        <p className="qv__names hand">
-          {ins.map((p) => p.name).join(' · ')}
-          {maybe.length > 0 && <span className="qv__maybe">{sure ? ' — ' : ''}talvez: {maybe.map((p) => p.name).join(' · ')}</span>}
-        </p>
+      <p className="folha__msg">{status === 'loading' ? 'carregando a lista…' : msg}</p>
+      {maybe.length > 0 && (
+        <div className="folha__maybe">
+          <h3 className="folha__h3 hand">no talvez ({maybe.length})</h3>
+          <ul className="folha__list">
+            {maybe.map((p, i) => <li key={i} className={isMe(p) ? 'is-me' : ''}><span className="hand" title={p.name}>{p.name}</span></li>)}
+          </ul>
+        </div>
       )}
     </div>
   )
 }
 
-function Cedula({ myName, mine, vote }) {
-  const [name, setName] = useState(myName)
-  const [presence, setPresence] = useState(mine?.presence || '')
-  const [state, setState] = useState('') // '' | saving | saved | error
-
-  // quando a planilha responde com o meu voto antigo, preenche a cédula
-  useEffect(() => {
-    if (!mine) return
-    setPresence((p) => p || mine.presence || '')
-  }, [mine])
-
-  const ready = name.trim() && presence
-  const send = async (e) => {
-    e.preventDefault()
-    if (!ready) return
-    setState('saving')
-    const ok = await vote({ name: name.trim().slice(0, 40), presence, votes: mine?.votes || {} })
-    setState(ok ? 'saved' : 'error')
-  }
-  const touch = (fn) => (...a) => {
-    fn(...a)
-    if (state === 'saved' || state === 'error') setState('')
-  }
-
-  return (
-    <form className="ced" onSubmit={send}>
-      <span className="tape" style={{ top: -12, left: 40, transform: 'rotate(-4deg)' }} />
-      <p className="ced__h hand">{mine ? 'tua resposta (dá pra mudar)' : 'tua resposta'}</p>
-
-      <label className="ced__row">
-        <span className="ced__lbl">1. teu nome</span>
-        <input
-          className="ced__name"
-          value={name}
-          onChange={touch((e) => setName(e.target.value))}
-          placeholder="como a galera te chama"
-          maxLength={40}
-          autoComplete="given-name"
-          enterKeyHint="done"
-        />
-      </label>
-
-      <fieldset className="ced__row">
-        <legend className="ced__lbl">2. vai?</legend>
-        <div className="pills">
-          {Object.entries(PRESENCE).map(([id, label]) => (
-            <button key={id} type="button" className={`pill pill--${id}`} aria-pressed={presence === id} onClick={touch(() => setPresence(id))}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <p className="ced__hint">{TRIP.notes.confirm}</p>
-      </fieldset>
-
-      <div className="ced__send">
-        <button type="submit" className="btn" disabled={!ready || state === 'saving'}>
-          {state === 'saving' ? 'mandando…' : mine ? 'atualizar' : 'confirmar'}
-          <span className="btn__dot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-          </span>
-        </button>
-        <p className={`ced__state hand is-${state || 'idle'}`} aria-live="polite">
-          {state === 'saved' && 'salvo! valeu'}
-          {state === 'error' && 'não foi… tenta de novo?'}
-          {!state && !ready && (name.trim() ? 'falta dizer se vai' : 'começa pelo nome')}
-        </p>
-      </div>
-    </form>
-  )
-}
-
 export default function Confirma() {
   const ref = useRef(null)
-  const { people, status, vote, myName, mine } = useVotes(ref)
+  const votes = useVotes(ref)
+  const { people, status, mine } = votes
+  const t = TRIP.ticket
 
   return (
     <section className="confirma" id="votacao" ref={ref} aria-label="Confirmar presença">
       <div className="wrap vot">
-        <p className="confirma__call">{TRIP.call}</p>
-        {PREVIEW && (
-          <p className="vot__preview">
-            <b>prévia:</b> a planilha ainda não está ligada. As respostas de "Exemplo" são de mentira e a tua fica só neste aparelho.
-          </p>
-        )}
-        {status === 'error' && <p className="vot__preview">não deu pra carregar as respostas agora. Tenta de novo daqui a pouco.</p>}
-        <div className="vot__grid">
-          <Cedula myName={myName} mine={mine} vote={vote} />
-          <QuemVai people={people} />
+        <div className="bil" id="bilhete">
+          <div className="bil__main">
+            <img className="bil__photo" src={t.photo} alt={t.alt} width="640" height="480" fetchPriority="high" />
+            <div className="bil__info">
+              <div className="bil__route">
+                <p><span className="bil__lbl">de</span><b className="display">{t.from}</b></p>
+                <Doodle type="arrow" stroke={2.6} draw={false} />
+                <p><span className="bil__lbl">pra</span><b className="display">{t.to}</b></p>
+              </div>
+              <dl className="bil__cells">
+                {t.cells.map(([k, v]) => <div key={k}><dt className="bil__lbl">{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+            </div>
+          </div>
+          <Bilhete {...votes} />
+        </div>
+        <div className="vot__side">
+          {PREVIEW && (
+            <p className="vot__preview">
+              <b>prévia:</b> a planilha ainda não está ligada. As respostas de "Exemplo" são de mentira e a tua fica só neste aparelho.
+            </p>
+          )}
+          {status === 'error' ? (
+            <p className="vot__preview">não deu pra carregar a lista agora. Tenta de novo daqui a pouco.</p>
+          ) : (
+            <Folha people={people} mine={mine} status={status} />
+          )}
         </div>
       </div>
     </section>
