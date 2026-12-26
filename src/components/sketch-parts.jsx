@@ -1,9 +1,9 @@
 // Peças dos desenhos em camadas (ver Sketch.jsx e o fogão em Romance.jsx)
 export const INK = '#1c1917'
 export const C = {
-  paper: '#fffdf7', cream: '#fbe9c3', green: '#34b98a', deep: '#0b7f5c', mint: '#a9e3cd',
-  water: '#6fd0d6', foam: '#d9f5f4', gold: '#fbbf24', sun: '#f59e0b', coral: '#f4793b', red: '#dc4a2d',
-  wood: '#d89255', bark: '#9a5b30', brick: '#e39a6c', night: '#3b332e',
+  paper: '#fffdf7', cream: '#fbe9c3', green: '#86cfae', deep: '#4f9f82', mint: '#c9ebdc',
+  water: '#a5dde0', foam: '#e6f7f6', gold: '#fad98a', sun: '#f3bd6a', coral: '#f3a98a', red: '#e58d7b',
+  wood: '#e3b98f', bark: '#b98a68', brick: '#eebd9f', night: '#5a4f48',
 }
 
 export const K = ({ w = 3.2, ...p }) => <path className="k" pathLength="1" fill="none" stroke={INK} strokeWidth={w} {...p} />

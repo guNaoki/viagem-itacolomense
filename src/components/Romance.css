@@ -15,8 +15,8 @@
 .fogao__steam > * { fill: none; stroke: #1c1917; stroke-linecap: round; }
 .fogao__steam > * { stroke-width: 2.6; opacity: 0; }
 .fl { transform-box: fill-box; transform-origin: 50% 100%; }
-.fl--1 { fill: #f4793b; }
-.fl--2 { fill: #fbbf24; }
+.fl--1 { fill: #f3a98a; }
+.fl--2 { fill: #fad98a; }
 .fl--3 { fill: #fff3c4; }
 /* fogo e vapor só se mexem com o desenho na tela */
 .fogao.is-on .fl--1 { animation: flick 1.1s ease-in-out infinite alternate; }

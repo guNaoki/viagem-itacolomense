@@ -48,6 +48,7 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   Montados em **camadas opacas de trás pra frente** (contorno `K`, detalhe `L`, mancha `F`, `Shade`, `Glow`, `Tube`), papel 160×130:
   nenhuma linha pode atravessar outra forma e a cor encaixa no contorno (pedido do dono). `K` tem a classe `.k` e se desenha na entrada;
   o tracejado é limpo no fim (senão sobra emenda aberta). O fogão (`Romance.jsx`) usa as mesmas peças. Desenho novo = função no `ART`.
+  Cores pastéis (pedido do dono), todas na paleta `C` de `sketch-parts.jsx`.
   Os desenhos antigos que só apareciam nas Cabanas/Ody saíram (estão no histórico do git).
   (Bilhete "imagina o sábado", carta na manga e seção de memes foram testados e descartados pelo dono.)
 - **Romance da vibe** (`Romance.jsx`, aparece se a vibe tiver os dados no `trip.js`): `unique` = "só a X tem" (desenho
