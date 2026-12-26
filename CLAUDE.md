@@ -58,8 +58,8 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   aqui"). Sem foto antiga, mostra um espaço reservado.
 - **"Por que não só o Ody Park?"**: rascunho (linha + botão com motivos acima das vibes) guardado na branch
   `claude/por-que-chacara`, fora da `main` até o dono revisar.
-- **Kylian Mbapeso** (`Mbapeso.jsx`, `/img/mbapeso.webp`): avatar/meme do grupo do zap, figurinha redonda boiando
-  (CSS `@keyframes boia` em `base.css`) ao lado do botão do Hero e acima do "Bora?". Não pode cobrir texto.
+- **Doom** (`Doom.jsx`, `/img/doom.webp`): mascote (entrou no lugar do Kylian Mbapeso, pedido do dono), figurinha redonda boiando
+  (CSS `@keyframes boia` em `base.css`) acima do "Bora?". Não pode cobrir texto.
 - **Rota** (`RouteSection.jsx`): mesmo esquema — `.route__pin` sticky dentro de `.route__track` + `.route__runway`,
   timeline com `scrub` dirige estrada (DrawSVG) e carro (MotionPath).
 - **Caixa** (`Money.jsx`): recalcula com N pessoas; itens com `perPerson` escalam. A barra não tem legenda: cada pedaço

@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useTrip } from '../lib/trip-context'
 import { useReveal } from '../lib/useReveal'
 import { scrollToEl } from '../lib/scroll'
-import Mbapeso from './Mbapeso'
+import Doom from './Doom'
 import { TRIP } from '../data/trip'
 import Doodle from './Doodle'
 import './Outro.css'
@@ -16,7 +16,7 @@ export default function Outro() {
     <section className="sec outro" ref={scope}>
       <div className="wrap">
         {/* o mascote do grupo do zap, boiando no fundo */}
-        <Mbapeso caption="Kylian Mbapeso aprova" className="mbapeso--outro" />
+        <Doom caption="Doom aprova" className="doom--outro" />
         <p className="eyebrow">e aí?</p>
         <h2 className="display outro__title">
           <span data-split>Bora?</span>
