@@ -38,7 +38,7 @@
 .rola__item:nth-child(even) .sketch { transform: rotate(3deg); }
 .rola__item:nth-child(odd) .sketch { transform: rotate(-2deg); }
 .rola__t { font-size: 20px; line-height: 1.05; }
-.sketch { width: 100%; max-width: 150px; height: auto; overflow: visible; }
+.rola__item .sketch, .gl__bag .sketch { max-width: 160px; }
 @media (min-width: 700px) {
   .rola__list { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 24px; }
   .rola__t { font-size: 23px; }

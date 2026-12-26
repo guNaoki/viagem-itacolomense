@@ -44,16 +44,17 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
 - **Fotos em mural** (`Mural.jsx`): nada de faixa pra arrastar (decisão do dono). Layouts `feature` (Chacara: 1 grande +
   até 5, "+N" no último), `grid` (Jornada) e `masonry` (Galera, sem cortar). Tocar abre a foto grande (`Lightbox`,
   trava a rolagem com `lockScroll` de `scroll.js`).
-- **Desenhos** (`Sketch.jsx`, peças em `sketch-parts.jsx`): "o que rola" (`VIBES[x].doing`) e "na mala" (`TRIP.glance.bag`), `{ t, art }`.
-  Montados em **camadas opacas de trás pra frente** (contorno `K`, detalhe `L`, mancha `F`, `Shade`, `Glow`, `Tube`), papel 160×130:
-  nenhuma linha pode atravessar outra forma e a cor encaixa no contorno (pedido do dono). `K` tem a classe `.k` e se desenha na entrada;
-  o tracejado é limpo no fim (senão sobra emenda aberta). O fogão (`Romance.jsx`) usa as mesmas peças. Desenho novo = função no `ART`.
-  Cores pastéis (pedido do dono), todas na paleta `C` de `sketch-parts.jsx`.
+- **Desenhos** (`Sketch.jsx`): "o que rola" (`VIBES[x].doing`), "na mala" (`TRIP.glance.bag`) e o fogão, `{ t, art }`. Estilo pedido pelo dono:
+  **feito à mão, orgânico, sem cara de IA** — nanquim que engrossa e afina, lápis de cor pastel com grão, hachura no lugar de sombra lisa;
+  nada de contorno uniforme, geometria perfeita ou mancha atrás. São imagens (`public/img/desenhos/<nome>.webp`, 3 quadros lado a lado
+  que se alternam em CSS e fazem a linha tremer). **Não editar o webp**: o esboço fica em `scripts/desenhos/arte.jsx` (camadas opacas de
+  trás pra frente, peças e paleta `C` em `pecas.jsx`; papel 160×130, fogão 240×200) e `node scripts/desenhos/gerar.mjs [nome]` passa a limpo
+  (precisa do Playwright instalado fora do projeto). A distorção depende só da posição, por isso as linhas continuam se encontrando.
   Os desenhos antigos que só apareciam nas Cabanas/Ody saíram (estão no histórico do git).
   (Bilhete "imagina o sábado", carta na manga e seção de memes foram testados e descartados pelo dono.)
 - **Romance da vibe** (`Romance.jsx`, aparece se a vibe tiver os dados no `trip.js`): `unique` = "só a X tem" (desenho
   animado escolhido por `art`: `fogao` na Chácara, `telao` nas Cabanas — fogo/vapor/feixe/luzinhas em CSS `@keyframes`,
-  ligados só com o desenho na tela via IntersectionObserver — + polaroid); `story` = "antes e depois" nas 3 vibes (foto
+  ligados só com o desenho na tela via `useOnScreen` — + polaroid); `story` = "antes e depois" nas 3 vibes (foto
   antiga da galera em `src/assets/antes/`, via `ANTES_PHOTOS` em `photos.js`, ao lado do lugar vazio "a próxima foto é
   aqui"). Sem foto antiga, mostra um espaço reservado.
 - **"Por que não só o Ody Park?"**: rascunho (linha + botão com motivos acima das vibes) guardado na branch

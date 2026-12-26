@@ -1,0 +1,5 @@
+.sketch { display: block; width: 100%; overflow: hidden; }
+.sketch img { width: 300%; max-width: none; height: 100%; }
+.sketch.is-on img { animation: treme 0.9s steps(3) infinite; }
+@keyframes treme { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .sketch.is-on img { animation: none; } }

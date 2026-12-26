@@ -17,17 +17,13 @@ function Detail({ v }) {
       gsap.from('.vd__head > *', { y: 30, autoAlpha: 0, stagger: 0.07, duration: 0.9, delay: 0.2 })
       gsap.from('.mural__item', { y: 120, rotate: (i) => (i % 2 ? 14 : -14), autoAlpha: 0, stagger: 0.07, duration: 1.1, delay: 0.3, ease: 'back.out(1.3)' })
       gsap.from('.vd__reveal', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.8, delay: 0.5 })
-      // desenhos: o contorno se traça e a cor entra; no fim limpa o tracejado, pra emenda ficar perfeita
-      const sketch = (box, trigger) => {
-        const scrollTrigger = { trigger, start: 'top 85%', once: true }
-        drawIn(`${box} .k`, { duration: 1.1, stagger: { amount: 0.7 }, clearProps: 'strokeDasharray,strokeDashoffset', scrollTrigger })
-        gsap.from(`${box} .k`, { fillOpacity: 0, duration: 0.5, delay: 0.7, clearProps: 'fillOpacity', scrollTrigger })
-        gsap.from(`${box} .x`, { opacity: 0, duration: 0.6, delay: 0.9, clearProps: 'opacity', scrollTrigger })
-      }
+      // desenhos: vão aparecendo da esquerda pra direita, como quem está riscando a folha
+      const sketch = (box) =>
+        gsap.from(`${box} .sketch`, { clipPath: 'inset(0% 100% 0% 0%)', duration: 1, stagger: 0.09, ease: 'power1.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: box, start: 'top 85%', once: true } })
       gsap.from('.rola__item', { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.8, scrollTrigger: { trigger: '.rola', start: 'top 85%', once: true } })
-      sketch('.gl__bag', '.gl__bag')
-      sketch('.rola', '.rola')
-      sketch('.fogao', '.fogao')
+      sketch('.gl__bag')
+      sketch('.rola')
+      sketch('.uq__art')
       // detalhe único e antes/depois: o texto sobe, as polaroids caem girando, o desenho se traça
       gsap.utils.toArray('.uq, .ad').forEach((el) => {
         const t = { trigger: el, start: 'top 78%', once: true }
