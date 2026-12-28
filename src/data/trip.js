@@ -50,7 +50,7 @@ export const TRIP = {
     covers: 'É tudo: lugar, transporte, futsabão e o que sobrar vira comida e bebida. Ninguém paga nada à parte.',
     // aviso em destaque: o que sai primeiro se o caixa não fechar
     cut: 'Se faltar dinheiro, o futsabão sai.',
-    cutWhy: 'O aluguel dele é R$ 450 e só cabe na conta com 12 pessoas ou mais. O resto continua igual.',
+    cutWhy: 'O aluguel dele é R$ 450 e só cabe na conta com 12 pessoas ou mais.',
     // observação pequena embaixo do "covers"
     details: 'Os detalhes (como e quando pagar) a gente ainda conversa no grupo.',
     // embaixo dos jeitos de ir (o transporte sai do caixa)
