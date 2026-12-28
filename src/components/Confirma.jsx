@@ -9,14 +9,15 @@ import './Confirma.css'
   Confirmação de presença, logo na primeira tela:
    1) Bilhete: a viagem em cima do picote; embaixo, uma coisa por vez: "tu vai?" -> nome -> carimbo
    2) Folha "quem vai": um nome por linha, a próxima linha é a tua, e os "talvez" no fim
-  Só "tô dentro" conta pra meta (12). Mínimo 9, sem teto: passou de 12, a folha cresce.
+  Só "tô dentro" conta. Mínimo 9 e sem teto: nada de "10 de 12", que parece lotação (pedido do dono).
+  A folha sempre sobra linha em branco e cresce junto com a galera.
 */
-const { min: MIN, base: GOAL } = TRIP.people
+const { min: MIN } = TRIP.people
 const plural = (n) => (n > 1 ? 'm' : '')
 
 // o que aparece depois do carimbo
 const AFTER = {
-  in: (place) => (place > GOAL ? `Lugar ${place}` : `Lugar ${place} de ${GOAL}`),
+  in: (place) => `Tu é o nº ${place} da lista`,
   maybe: () => 'Decidiu? Muda aqui.',
   out: () => 'Se der, é só mudar.',
 }
@@ -121,18 +122,18 @@ function Folha({ people, mine, status }) {
   const n = ins.length
   const isMe = (p) => mine && keyOf(p.name) === keyOf(mine.name)
   const invite = !mine || mine.presence === 'maybe' // ainda dá pra convidar pra próxima linha
-  const lines = Math.max(GOAL, n + (invite ? 1 : 0))
-  let msg
-  if (n < MIN) msg = <>falta{plural(MIN - n)} <b>{MIN - n}</b> pro mínimo ({MIN}) e <b>{GOAL - n}</b> pra fechar {GOAL}</>
-  else if (n < GOAL) msg = <>já dá pra ir! falta{plural(GOAL - n)} <b>{GOAL - n}</b> pra fechar {GOAL}</>
-  else msg = <>fechou {GOAL}! e quem quiser ainda pode vir</>
+  // sempre pelo menos três linhas livres, em número par por causa das duas colunas
+  const lines = Math.ceil(Math.max(MIN, n + 3) / 2) * 2
+  const msg =
+    n < MIN ? <>falta{plural(MIN - n)} <b>{MIN - n}</b> pro mínimo ({MIN}). Não tem limite: chama mais gente!</>
+    : <>já dá pra ir! E não tem limite: <b>quanto mais gente, melhor</b></>
 
   return (
     <div className="folha">
       <span className="tape" style={{ top: -12, left: '38%', transform: 'rotate(-3deg)' }} />
       <div className="folha__top">
         <h2 className="folha__h display">Quem vai</h2>
-        {status !== 'loading' && <p className="folha__n"><b>{n}</b> {n > GOAL ? 'dentro' : `de ${GOAL}`}</p>}
+        {status !== 'loading' && <p className="folha__n"><b>{n}</b> dentro</p>}
       </div>
       <ol className="folha__list">
         {Array.from({ length: lines }, (_, i) => {

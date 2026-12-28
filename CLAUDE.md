@@ -73,7 +73,8 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
 
 - **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): mistura escolhida pelo dono. **Bilhete** (`TRIP.ticket`: foto, trajeto, data; embaixo
   do picote uma coisa por vez: "tu vai?" → nome → carimbo com a resposta) e **folha "Quem vai"** (um nome por linha, a próxima é "teu nome aqui",
-  e os "talvez" listados no fim). Só "tô dentro" conta pra meta de 12; mínimo 9, **sem teto** (pedido do dono). Quem já respondeu no
+  e os "talvez" listados no fim). Só "tô dentro" conta; mínimo 9, **sem teto** e sem mostrar "X de 12",
+  que parece lotação (pedido do dono). Quem já respondeu no
   aparelho cai direto no carimbo, com "mudar minha resposta". Dados numa planilha do Google via Apps Script (`scripts/votacao.gs`):
   POST em `text/plain`, leitura a cada 12 s com a aba visível. Sem `TRIP.voteUrl` = modo prévia. O nome normalizado é a chave.
   Se o endereço responder 403 com tudo certo na implantação, rodar `doGet` no editor pra autorizar de novo.
