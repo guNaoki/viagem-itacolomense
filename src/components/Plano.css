@@ -1,0 +1,32 @@
+.plano { margin-top: 26px; max-width: 34em; }
+.plano summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.plano summary::-webkit-details-marker { display: none; }
+.plano summary::after { content: '+'; margin-left: 12px; font-size: 22px; line-height: 1; }
+.plano[open] summary::after { content: '−'; }
+.plano__in { padding-top: 18px; }
+.plano__head { margin: 0; font-size: 19px; line-height: 1.35; }
+.plano__head.is-short { color: var(--ember); }
+.plano h3 { margin: 30px 0 4px; font-size: 27px; font-weight: 600; color: var(--accent-ink); }
+.plano table { width: 100%; border-collapse: collapse; }
+.plano th, .plano td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.plano th { font-weight: 500; }
+.plano th small { display: block; font-size: 13px; color: var(--ink-2); }
+.plano td { text-align: right; white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.plano__sum th, .plano__sum td { font-weight: 800; }
+.plano ol { margin: 6px 0 0; padding-left: 22px; }
+.plano li { margin: 6px 0; }
+.plano li.is-out { color: var(--ember); font-weight: 600; }
+.plano li em { font-weight: 400; }
+.plano__back { margin: 24px 0 0; font-family: var(--f-display); font-weight: 700; font-size: 21px; line-height: 1.2; }
+.plano__fine { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-2); }

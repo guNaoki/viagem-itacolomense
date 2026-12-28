@@ -50,7 +50,7 @@ export const TRIP = {
     covers: 'É tudo: lugar, transporte, futsabão e o que sobrar vira comida e bebida. Ninguém paga nada à parte.',
     // aviso em destaque: o que sai primeiro se o caixa não fechar
     cut: 'Se faltar dinheiro, o futsabão sai.',
-    cutWhy: 'O aluguel dele é R$ 450 e só cabe na conta com 12 pessoas ou mais.',
+    cutWhy: 'O aluguel dele é R$ 450 e só cabe na conta com 13 pessoas ou mais.',
     // observação pequena embaixo do "covers"
     details: 'Os detalhes (como e quando pagar) a gente ainda conversa no grupo.',
     // embaixo dos jeitos de ir (o transporte sai do caixa)
@@ -58,7 +58,7 @@ export const TRIP = {
     // no bilhete, embaixo do nome de quem diz "tô dentro"
     confirm: '"Tô dentro" quer dizer que tu vai e entra com os R$ 300. Teu nome e tua resposta aparecem pra galera.',
   },
-  people: { min: 9, base: 12, scenarios: [9, 12, 15] },
+  people: { min: 9, base: 12, scenarios: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18] },
   // Votação: endereço do web app do Google Apps Script (ver scripts/votacao.gs).
   // Vazio = modo prévia (votos de exemplo, guardados só no aparelho).
   voteUrl: 'https://script.google.com/macros/s/AKfycbwOtQ4RyF0jugQMA412m098wZVTgQQEGFZBfqDVvG47lS8h7v9Smm-0j7prZxewQiIs/exec',
@@ -66,6 +66,46 @@ export const TRIP = {
   // uma pessoa entra com R$ 600 (não aparece no site, só entra na conta do caixa)
   extraPrice: 600,
   extraPeople: 1,
+}
+
+/*
+  Conta discriminada (botão "ver tudo discriminado" no caixa). Preços de comida são estimativa por pessoa
+  (média de R$ 80), ainda sem cotação. A ordem de corte foi decidida pelo dono: carne cara, futsabão, churrasco.
+*/
+export const PLAN = {
+  meals: [
+    { key: 'churras', label: 'Churrasco de domingo', pp: 27 },
+    { key: 'jantas', label: 'Jantas de sábado e domingo', pp: 21 },
+    { key: 'cafes', label: 'Cafés da manhã', pp: 12 },
+    { key: 'lanches', label: 'Lanches', pp: 9 },
+    { key: 'bebida', label: 'Água, refri e gelo', pp: 8 },
+    { key: 'extras', label: 'Carvão e tempero', pp: 3 },
+  ],
+  // preço por pessoa do "churrasco" quando precisa cortar
+  simples: { label: 'Churrasco mais simples (frango e linguiça)', pp: 18 },
+  semChurras: { label: 'Almoço simples no lugar do churrasco', pp: 12 },
+  cuts: ['A carne cara: o churrasco vira frango e linguiça', 'O futsabão', 'O churrasco: vira um almoço simples'],
+}
+
+/* Primeiro plano que cabe no caixa com N pessoas, na ordem de corte. */
+export function planoPara(budget, n) {
+  const gasto = (key) => budget.items.find((it) => it.key === key).max
+  const base = caixa(n) - gasto('host') - gasto('trans')
+  const comida = (churras) => PLAN.meals.map((m) => (m.key === 'churras' && churras ? { ...m, ...churras } : m))
+  const tentativas = [
+    { fut: true },
+    { fut: true, churras: PLAN.simples },
+    { fut: false },
+    { fut: false, churras: PLAN.simples },
+    { fut: false, churras: PLAN.semChurras },
+  ].map((p) => {
+    const meals = comida(p.churras)
+    const food = meals.reduce((s, m) => s + m.pp, 0) * n
+    const fut = p.fut ? gasto('fun') : 0
+    return { ...p, meals, food, fut, sobra: base - fut - food }
+  })
+  const min = budget.items.find((it) => it.key === 'fun').minPeople
+  return tentativas.find((p) => p.sobra >= 0 && (!p.fut || n >= min)) || tentativas[tentativas.length - 1]
 }
 
 /* Quanto entra no caixa com N pessoas. */
@@ -178,7 +218,7 @@ export const VIBES = {
         { key: 'host', label: 'Hospedagem', min: 2330, max: 2330 },
         { key: 'trans', label: 'Transporte', min: 400, max: 400 },
         // com menos de 12 o dinheiro não fecha com o futsabão: ele sai da conta
-        { key: 'fun', label: 'Futsabão', min: 450, max: 450, minPeople: 12, cutNote: 'Com {n} pessoas não dá pra ter o futsabão na chácara: o dinheiro não fecha. Ele sai da conta e a sobra já tá sem ele.' },
+        { key: 'fun', label: 'Futsabão', min: 450, max: 450, minPeople: 13, cutNote: 'Com {n} pessoas não dá pra ter o futsabão na chácara: o dinheiro não fecha. Ele sai da conta e a sobra já tá sem ele.' },
       ],
       restLabel: 'comida e bebida',
     },

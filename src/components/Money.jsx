@@ -4,6 +4,7 @@ import { TRIP, caixa } from '../data/trip'
 import { useReveal } from '../lib/useReveal'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap'
 import Doodle from './Doodle'
+import Plano from './Plano'
 import './Money.css'
 
 const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR')
@@ -190,7 +191,7 @@ export default function Money() {
         ease: 'expo.out',
         onUpdate: () => totalRef.current && (totalRef.current.textContent = brl(shown.current.v)),
       })
-      if (!reduceMotion()) gsap.from('.tally path', { drawSVG: '0%', duration: 0.35, stagger: 0.03, ease: 'power1.in' })
+      if (!reduceMotion()) gsap.fromTo('.tally path', { drawSVG: '0%' }, { drawSVG: '100%', overwrite: true, duration: 0.35, stagger: 0.03, ease: 'power1.in' })
     },
     { scope, dependencies: [n] },
   )
@@ -245,7 +246,7 @@ export default function Money() {
             {TRIP.people.scenarios.map((k) => (
               <button key={k} type="button" role="radio" aria-checked={n === k} onClick={() => setN(k)} className="seg-pick__b">
                 <span className="display">{k}</span>
-                <small>{k === TRIP.people.base ? 'base' : 'pessoas'}</small>
+                <small>{k === TRIP.people.base ? 'meta' : 'pessoas'}</small>
               </button>
             ))}
           </div>
@@ -263,7 +264,8 @@ export default function Money() {
           <p className="money__label">{v.budget.label}</p>
           <Bar budget={v.budget} total={total} n={n} />
 
-          <p className="money__neutral">Os gastos já estão contados; o que muda com o número de gente é quanto sobra pra comida e bebida. Troca ali em cima entre 9, 12 e 15 pra ver.</p>
+          <p className="money__neutral">Os gastos já estão contados; o que muda com o número de gente é quanto sobra pra comida e bebida. Troca o número de pessoas ali em cima pra ver.</p>
+          <Plano budget={v.budget} n={n} />
         </div>
       </div>
     </section>

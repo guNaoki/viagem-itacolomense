@@ -67,7 +67,9 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   tem nome e valor escritos em cima/embaixo (faixas `up`/`down`/`up2`/`down2`, distribuídas medindo as etiquetas só quando
   muda tamanho/número). A conta usa o valor **mais alto** de cada item; a frase do topo diz quanto sobra (e por pessoa).
   Se faltar dinheiro, mostra o limite tracejado e o texto em laranja. Item com `minPeople` sai da conta abaixo desse número
-  (futsabão da chácara só com 12+; com 9 aparece o aviso `cutNote`).
+  (futsabão da chácara só com 13+; abaixo disso aparece o aviso `cutNote`).
+  `Plano.jsx` ("ver tudo discriminado", fechado por padrão) usa `PLAN` e `planoPara()` do `trip.js`: parte de cada R$ 300
+  (rateio proporcional, pra não aparecer quem paga mais), comida por refeição, ordem de corte e "o que sobrar volta pra galera".
 
 - **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): mistura escolhida pelo dono. **Bilhete** (`TRIP.ticket`: foto, trajeto, data; embaixo
   do picote uma coisa por vez: "tu vai?" → nome → carimbo com a resposta) e **folha "Quem vai"** (um nome por linha, a próxima é "teu nome aqui",
