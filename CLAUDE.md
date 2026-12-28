@@ -88,6 +88,8 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   `doingNote`, embaixo do "o que rola"), "transporte sai do caixa" (Rota) e o que
   "tô dentro" significa + nome visível (Bilhete). Chácara tem só o Roteiro 1. Sobra aparece como "comida e bebida (sobra)",
   sem valor por pessoa.
+- **Endereço** (`VIBES.chacara.address`, componente `Address.jsx`): embaixo do nome da chácara e depois do mapa. O mapa é
+  desenhado (não é escala); os "75 km · 1h15" são de antes de ter o endereço e ainda não foram conferidos até a Warta.
 - **Parada só com texto**: `photo: false` no passo do roteiro tira a coluna de foto (`.chap--solo`), ex.: "Volta pra casa" do Ody.
 - **Foto única na jornada**: se for deitada (paisagem), a polaroid fica larga e sem corte (`.chap__one.is-wide`, decidido
   no `onLoad` da imagem).

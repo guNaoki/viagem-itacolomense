@@ -1,3 +1,4 @@
+import Address from './Address'
 import { useRef } from 'react'
 import { useTrip } from '../lib/trip-context'
 import { gsap, useGSAP, reduceMotion, drawIn } from '../lib/gsap'
@@ -39,6 +40,7 @@ function Detail({ v }) {
       <header className="vd__head">
         <h3 className="vd__name display">{v.name}</h3>
         <p className="vd__place">{v.place} — <span className="hand">{v.kicker}</span></p>
+        {v.address && <Address a={v.address} />}
       </header>
 
       <Mural photos={v.photos} layout="feature" />

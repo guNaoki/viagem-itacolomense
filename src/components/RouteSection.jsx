@@ -5,6 +5,7 @@ import { useReveal } from '../lib/useReveal'
 import { gsap, ScrollTrigger, useGSAP, reduceMotion } from '../lib/gsap'
 import Icon from './Icons'
 import Doodle from './Doodle'
+import Address from './Address'
 import './RouteSection.css'
 
 // posições (estilizadas, mas respeitando a geografia: Itacolomi ao sul,
@@ -46,7 +47,7 @@ function useWide() {
   return wide
 }
 
-function RouteMap({ routeId, vehicle, destName }) {
+function RouteMap({ routeId, vehicle, destName, destPlace }) {
   const wide = useWide()
   const route = ROUTES[routeId]
   const L = LAYOUT[routeId][wide ? 'wide' : 'tall']
@@ -54,7 +55,7 @@ function RouteMap({ routeId, vehicle, destName }) {
   const stops =
     routeId === 'iguaracu'
       ? [route.stops[0], { name: 'Apucarana', small: true, leg: null }, route.stops[1]]
-      : route.stops
+      : route.stops.map((s) => (s.dest && destPlace ? { ...s, name: destPlace } : s))
   const d = roadPath(L.pts)
   const ref = useRef(null)
 
@@ -94,7 +95,7 @@ function RouteMap({ routeId, vehicle, destName }) {
 
   return (
     <div className={`map ${wide ? '' : 'map--tall'}`} ref={ref}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="map__svg" role="img" aria-label={`Rota: ${route.stops.map((s) => s.name).join(' até ')}, ${route.total}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="map__svg" role="img" aria-label={`Rota: ${stops.map((s) => s.name).join(' até ')}, ${route.total}`}>
         {contours.map((c, i) => (
           <path key={i} d={c} className="map__contour" />
         ))}
@@ -107,16 +108,16 @@ function RouteMap({ routeId, vehicle, destName }) {
             <g key={s.name} className={`map__stop ${s.dest ? 'is-dest' : ''} ${s.small ? 'is-small' : ''}`}>
               <circle cx={x} cy={y} r={s.small ? 7 : 13} className="map__dot" />
               {!s.small && <circle cx={x} cy={y} r="24" className="map__halo" />}
-              <text x={x + (right ? 26 : -26)} y={y - 4} textAnchor={right ? 'start' : 'end'} className={s.small ? 'map__label map__label--s' : 'map__label'}>
+              <text x={x + (right ? 1 : -1) * (s.dest ? 36 : 26)} y={y - 4} textAnchor={right ? 'start' : 'end'} className={s.small ? 'map__label map__label--s' : 'map__label'}>
                 {s.name}
               </text>
               {s.dest && (
-                <text x={x + (right ? 26 : -26)} y={y + 24} textAnchor={right ? 'start' : 'end'} className="map__note">
+                <text x={x + (right ? 1 : -1) * (s.dest ? 36 : 26)} y={y + 24} textAnchor={right ? 'start' : 'end'} className="map__note">
                   {destName}
                 </text>
               )}
               {s.note && (
-                <text x={x + (right ? 26 : -26)} y={y + 24} textAnchor={right ? 'start' : 'end'} className="map__note">
+                <text x={x + (right ? 1 : -1) * (s.dest ? 36 : 26)} y={y + 24} textAnchor={right ? 'start' : 'end'} className="map__note">
                   {s.note}
                 </text>
               )}
@@ -170,7 +171,7 @@ export default function RouteSection() {
   const scope = useRef(null)
   useReveal(scope, [vibe])
   const route = ROUTES[v.route]
-  const destName = v.id === 'chacara' ? 'a chácara (Warta)' : v.id === 'cabanas' ? 'as cabanas (Bratislava)' : 'Ody Park'
+  const destName = v.id === 'chacara' ? 'a chácara' : v.id === 'cabanas' ? 'as cabanas (Bratislava)' : 'Ody Park'
   const solo = v.transport.length === 1
 
   return (
@@ -190,11 +191,13 @@ export default function RouteSection() {
         </div>
         {route.back && <p className="route__back hand">{route.back}</p>}
 
-        <RouteMap routeId={v.route} vehicle={solo ? 'van' : 'car'} destName={destName} />
+        <RouteMap routeId={v.route} vehicle={solo ? 'van' : 'car'} destName={destName} destPlace={v.address && v.place} />
         </div>
         {/* comprimento da "viagem" na rolagem */}
         <div className="route__runway" aria-hidden="true" />
         </div>
+
+        {v.address && <Address a={v.address} />}
 
         <h3 className="route__h display" data-split>
           {solo ? 'O jeito de ir' : <>{v.transport.length} jeitos de <em>resolver as caronas</em></>}

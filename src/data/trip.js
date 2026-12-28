@@ -146,6 +146,12 @@ export const VIBES = {
     name: 'Chácara Alta Vista',
     short: 'Chácara',
     place: 'Warta · Londrina',
+    // endereço da chácara: aparece embaixo do nome e junto do mapa, com o link pro Google Maps
+    address: {
+      line: 'Rodovia Carlos João Strass, km 5',
+      city: 'Londrina, PR · 86030-030',
+      map: 'https://www.google.com/maps/search/?api=1&query=Rodovia+Carlos+Jo%C3%A3o+Strass%2C+km+5%2C+Londrina+-+PR%2C+86030-030',
+    },
     kicker: 'a casa do esporte & churrasco',
     dest: 'chácara',
     heroLine: 'futebol, piscina, futsabão & sarau',
@@ -390,7 +396,7 @@ export const ITINERARIES = {
     tabNote: 'Itacolomi em família primeiro',
     steps: (v) => [
       { short: 'Itacolomi', when: 'sex 29/01 e sáb 30/01', title: 'Família em Novo Itacolomi', text: 'Sexta e sábado de manhã com as famílias e as crianças. Onde tudo começa.', icon: 'home', scene: 'itacolomi', time: 'day' },
-      { short: 'Estrada', when: 'sáb 30/01 · 13h30', title: 'Pé na estrada', text: 'A galera pega a estrada junta rumo a Londrina/Cambé. 75 km, ~1h15 de playlist.', icon: 'car', scene: 'estrada', time: 'day' },
+      { short: 'Estrada', when: 'sáb 30/01 · 13h30', title: 'Pé na estrada', text: `A galera pega a estrada junta rumo ${isCab(v) ? 'a Londrina/Cambé' : 'à chácara, na Warta (Londrina)'}. 75 km, ~1h15 de playlist.`, icon: 'car', scene: 'estrada', time: 'day' },
       { short: 'Sarau', when: 'sábado · noite', title: isCab(v) ? 'Fogueira acesa' : 'Chegada e sarau', text: isCab(v) ? 'Chegada nas cabanas, jantar, roda de fogueira, violão e filme no telão.' : 'Chegada na chácara, jantar, jogos e sarau com violão e ukulele até cansar.', icon: 'fire', scene: 'sarau', time: 'night' },
       { short: 'Dia livre', when: 'dom 31/01 · o dia todo', title: 'Dia livre só nosso', text: isCab(v) ? CAB_DIA : 'Futebol na grama, piscina, churrasco e a tarde de futebol de sabão.', icon: 'sun', scene: 'dia', time: 'day', doing: isCab(v) ? CAB_DOING : undefined },
       { short: 'Volta', when: 'dom à noite ou seg 01/02 · 10h', title: 'Cada um no seu ritmo', text: `Quem trabalha segunda cedo volta domingo à noite; quem puder emendar dorme ${lugar(v)} e sai segunda às 10h.`, icon: 'moon', scene: 'ritmo', time: 'day' },
@@ -401,7 +407,7 @@ export const ITINERARIES = {
     tab: 'Roteiro 2',
     tabNote: 'invertido: festa primeiro',
     steps: (v) => [
-      { short: 'Estrada', when: 'sáb 30/01 · cedo', title: `Direto pra${isCab(v) ? 's cabanas' : ' chácara'}`, text: `Entrada direto ${lugar(v)} em Londrina/Cambé.`, icon: 'car', scene: 'estrada', time: 'day' },
+      { short: 'Estrada', when: 'sáb 30/01 · cedo', title: `Direto pra${isCab(v) ? 's cabanas' : ' chácara'}`, text: `Entrada direto ${lugar(v)} em ${isCab(v) ? 'Londrina/Cambé' : 'Londrina (Warta)'}.`, icon: 'car', scene: 'estrada', time: 'day' },
       { short: 'Dia livre', when: 'sábado · o dia todo', title: 'O dia é nosso', text: isCab(v) ? CAB_DIA : 'Futebol na grama, piscina, churrasco e futebol de sabão.', icon: 'sun', scene: 'dia', time: 'day', doing: isCab(v) ? CAB_DOING : undefined },
       { short: 'Sarau', when: 'sábado · noite', title: isCab(v) ? 'Fogueira e pernoite' : 'Sarau e pernoite', text: isCab(v) ? 'Roda de fogueira, sarau, filme no telão e pernoite nas cabanas.' : 'Sarau, resenha e pernoite na chácara.', icon: 'fire', scene: 'sarau', time: 'night' },
       { short: 'Descida', when: 'dom 31/01 · até 10h', title: 'Descida pra Itacolomi', text: 'Check-out e a galera desce pra Novo Itacolomi (1h15).', icon: 'car', scene: 'estrada', time: 'day' },
