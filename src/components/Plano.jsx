@@ -35,36 +35,47 @@ export default function Plano({ budget, n }) {
             : `${p.fut ? 'tem futsabão' : 'sem futsabão'}, ${p.churras === PLAN.semChurras ? 'sem churrasco' : p.churras ? 'churrasco mais simples' : 'churrasco completo'}.`}
         </p>
 
-        <h3 className="hand">pra onde vão os teus {brl(TRIP.price)}</h3>
-        <table>
-          <tbody>
-            {partes.map(([nome, v]) => (
-              <tr key={nome}><th scope="row">{nome}</th><td>{v ? brl(v) : 'fora'}</td></tr>
+        <div className="plano__partes">
+          <h3 className="hand">pra onde vão os teus {brl(TRIP.price)}</h3>
+          <table>
+            <tbody>
+              {partes.map(([nome, v]) => (
+                <tr key={nome}><th scope="row">{nome}</th><td>{v ? brl(v) : 'fora'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+
+        </div>
+
+        <div className="plano__comida">
+          <h3 className="hand">a comida da galera toda</h3>
+          <p className="plano__est">Os preços da comida são estimativas: pode dar mais ou menos.</p>
+          <table>
+            <tbody>
+              {p.meals.map((m) => (
+                <tr key={m.key}><th scope="row">{m.label}<small>uns {brl(m.pp)} por pessoa</small></th><td>{brl(m.pp * n)}</td></tr>
+              ))}
+              <tr className="plano__sum"><th scope="row">Comida e bebida</th><td>{brl(p.food)}</td></tr>
+              {!falta && <tr className="plano__sum"><th scope="row">Sobra pra imprevisto</th><td>{brl(p.sobra)}</td></tr>}
+            </tbody>
+          </table>
+
+        </div>
+
+        <div className="plano__cortes">
+          <h3 className="hand">se faltar dinheiro, sai nesta ordem</h3>
+          <ol>
+            {PLAN.cuts.map((c, i) => (
+              <li key={c} className={saiu[i] ? 'is-out' : ''}>{c}{saiu[i] && <em> (já saiu com {n})</em>}</li>
             ))}
-          </tbody>
-        </table>
+          </ol>
 
-        <h3 className="hand">a comida da galera toda</h3>
-        <p className="plano__est">Os preços da comida são estimativas: pode dar mais ou menos.</p>
-        <table>
-          <tbody>
-            {p.meals.map((m) => (
-              <tr key={m.key}><th scope="row">{m.label}<small>uns {brl(m.pp)} por pessoa</small></th><td>{brl(m.pp * n)}</td></tr>
-            ))}
-            <tr className="plano__sum"><th scope="row">Comida e bebida</th><td>{brl(p.food)}</td></tr>
-            {!falta && <tr className="plano__sum"><th scope="row">Sobra pra imprevisto</th><td>{brl(p.sobra)}</td></tr>}
-          </tbody>
-        </table>
+        </div>
 
-        <h3 className="hand">se faltar dinheiro, sai nesta ordem</h3>
-        <ol>
-          {PLAN.cuts.map((c, i) => (
-            <li key={c} className={saiu[i] ? 'is-out' : ''}>{c}{saiu[i] && <em> (já saiu com {n})</em>}</li>
-          ))}
-        </ol>
-
-        <p className="plano__back">A sobra volta igualmente para todos que pagaram.</p>
-        <p className="plano__fine">Transporte e futsabão também ainda não foram cotados.</p>
+        <div className="plano__fim">
+          <p className="plano__back">A sobra volta igualmente para todos que pagaram.</p>
+          <p className="plano__fine">Transporte e futsabão também ainda não foram cotados.</p>
+        </div>
       </div>
     </details>
   )

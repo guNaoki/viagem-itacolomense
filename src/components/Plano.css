@@ -31,3 +31,22 @@
 .plano li em { font-weight: 400; }
 .plano__back { margin: 24px 0 0; font-family: var(--f-display); font-weight: 700; font-size: 21px; line-height: 1.2; }
 .plano__fine { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+/* telas largas: duas colunas, a comida (lista comprida) ao lado do resto */
+@media (min-width: 900px) {
+  .plano { max-width: none; }
+  .plano__in {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: 'head head' 'partes comida' 'cortes comida' 'fim comida';
+    column-gap: 64px;
+    align-content: start;
+    padding-top: 26px;
+  }
+  .plano__head { grid-area: head; font-size: 24px; }
+  .plano__partes { grid-area: partes; }
+  .plano__comida { grid-area: comida; }
+  .plano__cortes { grid-area: cortes; }
+  .plano__fim { grid-area: fim; }
+}
