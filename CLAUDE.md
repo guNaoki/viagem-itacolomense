@@ -69,7 +69,7 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   Se faltar dinheiro, mostra o limite tracejado e o texto em laranja. Item com `minPeople` sai da conta abaixo desse número
   (futsabão da chácara só com 13+; abaixo disso aparece o aviso `cutNote`).
   `Plano.jsx` ("ver tudo discriminado", fechado por padrão) usa `PLAN` e `planoPara()` do `trip.js`: parte de cada R$ 300
-  (rateio proporcional, pra não aparecer quem paga mais), comida por refeição, ordem de corte e "o que sobrar volta pra galera".
+  (rateio proporcional, pra não aparecer quem paga mais), comida por refeição, ordem de corte e "a sobra volta igualmente para todos que pagaram".
 
 - **Confirmação** (`Confirma.jsx`, `src/lib/votes.js`): mistura escolhida pelo dono. **Bilhete** (`TRIP.ticket`: foto, trajeto, data; embaixo
   do picote uma coisa por vez: "tu vai?" → nome → carimbo com a resposta) e **folha "Quem vai"** (um nome por linha, a próxima é "teu nome aqui",

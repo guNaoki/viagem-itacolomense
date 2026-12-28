@@ -18,6 +18,7 @@
 .plano__head { margin: 0; font-size: 19px; line-height: 1.35; }
 .plano__head.is-short { color: var(--ember); }
 .plano h3 { margin: 30px 0 4px; font-size: 27px; font-weight: 600; color: var(--accent-ink); }
+.plano__est { margin: 0 0 4px; font-weight: 700; font-size: 15px; }
 .plano table { width: 100%; border-collapse: collapse; }
 .plano th, .plano td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .plano th { font-weight: 500; }

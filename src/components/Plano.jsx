@@ -45,6 +45,7 @@ export default function Plano({ budget, n }) {
         </table>
 
         <h3 className="hand">a comida da galera toda</h3>
+        <p className="plano__est">Os preços da comida são estimativas: pode dar mais ou menos.</p>
         <table>
           <tbody>
             {p.meals.map((m) => (
@@ -62,8 +63,8 @@ export default function Plano({ budget, n }) {
           ))}
         </ol>
 
-        <p className="plano__back">O que sobrar depois da viagem volta pra galera.</p>
-        <p className="plano__fine">Os preços são estimativa: comida, transporte e futsabão ainda não foram cotados.</p>
+        <p className="plano__back">A sobra volta igualmente para todos que pagaram.</p>
+        <p className="plano__fine">Transporte e futsabão também ainda não foram cotados.</p>
       </div>
     </details>
   )
