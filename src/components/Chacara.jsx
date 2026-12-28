@@ -56,6 +56,7 @@ function Detail({ v }) {
             </li>
           ))}
         </ul>
+          {v.doingNote && <p className="rola__note">{v.doingNote}</p>}
       </div>
 
       {v.unique && <Unique u={v.unique} />}

@@ -81,7 +81,8 @@ Instruções de uso pra humanos estão no README.md; este arquivo é o contexto 
   30/01 a 01/02, R$ 2.330). O texto do topo fica em `TRIP.ticket`.
 - **Desenhos dentro da parada**: um passo do roteiro pode ter `doing` (`{ t, art }`), que vira uma fileira de desenhos do
   `Sketch` no meio da parada (hoje: dia livre nas Cabanas — futsabão, vôlei, ping-pong, baralho).
-- **Frases anti-dúvida** (`TRIP.notes`): o que os R$ 300 cobrem (Money), "transporte sai do caixa" (Rota) e o que
+- **Frases anti-dúvida** (`TRIP.notes`): o que os R$ 300 cobrem e "se faltar dinheiro, o futsabão sai" (Money; também em
+  `doingNote`, embaixo do "o que rola"), "transporte sai do caixa" (Rota) e o que
   "tô dentro" significa + nome visível (Bilhete). Chácara tem só o Roteiro 1. Sobra aparece como "comida e bebida (sobra)",
   sem valor por pessoa.
 - **Parada só com texto**: `photo: false` no passo do roteiro tira a coluna de foto (`.chap--solo`), ex.: "Volta pra casa" do Ody.

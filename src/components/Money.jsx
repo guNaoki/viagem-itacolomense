@@ -233,6 +233,10 @@ export default function Money() {
             {TRIP.notes.covers}
             <small>{TRIP.notes.details}</small>
           </p>
+          <p className="money__cut" data-rise>
+            <b className="display">{TRIP.notes.cut}</b>
+            {TRIP.notes.cutWhy}
+          </p>
         </div>
 
         <div className="money__sim" data-rise>

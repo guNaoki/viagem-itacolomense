@@ -48,6 +48,9 @@ export const TRIP = {
   notes: {
     // embaixo do "R$ 300 por pessoa"
     covers: 'É tudo: lugar, transporte, futsabão e o que sobrar vira comida e bebida. Ninguém paga nada à parte.',
+    // aviso em destaque: o que sai primeiro se o caixa não fechar
+    cut: 'Se faltar dinheiro, o futsabão sai.',
+    cutWhy: 'O aluguel dele é R$ 450 e só cabe na conta com 12 pessoas ou mais. O resto continua igual.',
     // observação pequena embaixo do "covers"
     details: 'Os detalhes (como e quando pagar) a gente ainda conversa no grupo.',
     // embaixo dos jeitos de ir (o transporte sai do caixa)
@@ -115,13 +118,15 @@ export const VIBES = {
     doing: [
       { t: 'campeonato na grama', art: 'futebol' },
       { t: 'piscina com cascata', art: 'cascata' },
-      { t: 'futsabão inflável', art: 'futsabao' },
+      { t: 'futsabão inflável*', art: 'futsabao' },
       { t: 'sinuca', art: 'sinuca' },
       { t: 'churrasco no fogão a lenha', art: 'churrasco' },
       { t: 'ping-pong', art: 'pingpong' },
       { t: 'vôlei', art: 'volei' },
       { t: 'baralho', art: 'baralho' },
     ],
+    // observação embaixo dos desenhos do "o que rola"
+    doingNote: '* Se faltar dinheiro, o futsabão sai.',
     stay: '3 quartos, 8 camas + colchões extras e 3 banheiros.',
     // o detalhe que só ela tem (desenho do fogão aceso + foto)
     unique: {
